@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "label_revision": "short-axis-labels",
+  "figures": [
+    {
+      "figure": "fig1_indicator_validity_bars",
+      "size_mm": [
+        170,
+        83
+      ],
+      "dpi": 600,
+      "embedded_fonts": [
+        "/GCOZSP+STSongti-SC-Regular",
+        "/BZWZEN+TimesNewRomanPS-BoldMT",
+        "/DDJNFZ+TimesNewRomanPSMT"
+      ],
+      "layout": "PASS"
+    },
+    {
+      "figure": "fig2_unknown_semantics",
+      "size_mm": [
+        170,
+        73
+      ],
+      "dpi": 600,
+      "embedded_fonts": [
+        "/BBUTKN+STSongti-SC-Regular",
+        "/BZWZEN+TimesNewRomanPS-BoldMT",
+        "/DUJLOT+TimesNewRomanPSMT"
+      ],
+      "layout": "PASS"
+    },
+    {
+      "figure": "fig3_dynamic_comparison_bars",
+      "size_mm": [
+        170,
+        210
+      ],
+      "dpi": 600,
+      "embedded_fonts": [
+        "/FBFVBW+STSongti-SC-Regular",
+        "/BZWZEN+TimesNewRomanPS-BoldMT",
+        "/FKVSIB+TimesNewRomanPSMT"
+      ],
+      "layout": "PASS"
+    }
+  ],
+  "checks": [
+    "exact dimensions",
+    "600dpi",
+    "embedded fonts including descendants",
+    "source hashes",
+    "plotted data CSVs unchanged byte-for-byte",
+    "new PDF labels verified",
+    "all layout audits pass"
+  ],
+  "note": "Upstream Type0 font warnings resolved by descendant font descriptors."
+}

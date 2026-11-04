@@ -1,0 +1,11 @@
+{
+  "figures": 11,
+  "panels": 29,
+  "all_requested_axes_updated": true,
+  "all_intervals_inside_new_bounds": true,
+  "coordinate_table_has_domain_observed_and_display_ranges": true,
+  "training_loss_in_index": true,
+  "all_index_links_resolve": true,
+  "plot_data_tables_unchanged": 11,
+  "no_footer_or_combined_output": true
+}

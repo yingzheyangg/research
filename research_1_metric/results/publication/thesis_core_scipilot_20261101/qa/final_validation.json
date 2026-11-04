@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "figures": [
+    {
+      "figure": "fig1_indicator_validity",
+      "width_mm": 170,
+      "height_mm": 80,
+      "png_dpi": 600,
+      "fonts": [
+        {
+          "name": "/FDVUGV+STSongti-SC-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/BZWZEN+TimesNewRomanPS-BoldMT",
+          "embedded": true
+        },
+        {
+          "name": "/DOZRZO+TimesNewRomanPSMT",
+          "embedded": true
+        },
+        {
+          "name": "/USXGGI+STIXGeneral-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/HCQQVP+STIXGeneral-Italic",
+          "embedded": true
+        }
+      ],
+      "layout": "PASS",
+      "color_and_grayscale_visual": "PASS"
+    },
+    {
+      "figure": "fig2_unknown_semantics",
+      "width_mm": 170,
+      "height_mm": 73,
+      "png_dpi": 600,
+      "fonts": [
+        {
+          "name": "/CQXIOW+STSongti-SC-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/BZWZEN+TimesNewRomanPS-BoldMT",
+          "embedded": true
+        },
+        {
+          "name": "/BMGLAF+TimesNewRomanPSMT",
+          "embedded": true
+        }
+      ],
+      "layout": "PASS",
+      "color_and_grayscale_visual": "PASS"
+    },
+    {
+      "figure": "fig3_game_comparison",
+      "width_mm": 170,
+      "height_mm": 132,
+      "png_dpi": 600,
+      "fonts": [
+        {
+          "name": "/FQNPOT+STSongti-SC-Regular",
+          "embedded": true
+        },
+        {
+          "name": "/EHDSJJ+TimesNewRomanPS-BoldMT",
+          "embedded": true
+        },
+        {
+          "name": "/CFEDCE+TimesNewRomanPSMT",
+          "embedded": true
+        }
+      ],
+      "layout": "PASS",
+      "color_and_grayscale_visual": "PASS"
+    }
+  ],
+  "note": "Upstream Type0 embedding warnings checked against DescendantFonts and resolved: all fonts embedded.",
+  "source_hashes": "PASS",
+  "plotted_trial_aggregation": "PASS",
+  "no_simulations_rerun": true
+}

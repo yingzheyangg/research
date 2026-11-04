@@ -1,0 +1,71 @@
+{
+  "DIMS": {
+    "C": [
+      "c_cpu",
+      "c_gpu",
+      "c_npu"
+    ],
+    "N": [
+      "b_av",
+      "q_net"
+    ],
+    "S": [
+      "q_io",
+      "m_av",
+      "q_mem",
+      "d_av"
+    ]
+  },
+  "methods": [
+    "entropy",
+    "critic",
+    "game",
+    "mean_combine",
+    "equal"
+  ],
+  "regimes": {
+    "dispersion_redundancy": {
+      "sigma_profile": "uniform",
+      "heterogeneity": 1.4,
+      "redundancy": 0.9,
+      "mix": "mixed"
+    },
+    "contrast_conflict": {
+      "sigma_profile": "fleet",
+      "heterogeneity": 1.0,
+      "redundancy": 0.0,
+      "mix": "mixed"
+    },
+    "cross_dimension": {
+      "sigma_profile": "uniform",
+      "heterogeneity": 1.0,
+      "redundancy": 0.5,
+      "mix": "gpu_train"
+    },
+    "mixed_heterogeneous": {
+      "sigma_profile": "uniform",
+      "heterogeneity": 1.4,
+      "redundancy": 0.5,
+      "mix": "mixed"
+    }
+  },
+  "primary_rule": "score_only",
+  "secondary_rule": "utility",
+  "shared": [
+    "nodes",
+    "masks",
+    "tasks",
+    "bounds",
+    "ideal_points",
+    "candidate_filter",
+    "distance",
+    "train_test_split"
+  ],
+  "statistical_unit": "trial; regimes and tasks aggregated within trial",
+  "success_criteria": [
+    "game no worse than entropy/critic on macro regret",
+    "game better than weaker base in at least two regimes",
+    "game worst-regime risk no worse than equal/entropy/critic",
+    "report interior alpha and weight/rank stability"
+  ]
+}

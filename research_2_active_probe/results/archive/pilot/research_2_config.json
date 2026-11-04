@@ -1,0 +1,38 @@
+{
+  "config": {
+    "nodes": 10,
+    "horizon": 48,
+    "delta": 60.0,
+    "visibility": 0.45,
+    "mask_persistence": 0.82,
+    "load_persistence": 0.86,
+    "probe_budget": 12,
+    "probe_success": 0.86,
+    "probe_delays": [
+      0.55,
+      0.3,
+      0.15
+    ],
+    "base_noise": 0.1,
+    "probe_noise": 0.025,
+    "belief_samples": 48,
+    "chance_epsilon": 0.15,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "cvar_alpha": 0.8,
+    "cvar_limit": 0.35,
+    "max_age": 12
+  },
+  "args": {
+    "updates": 30,
+    "batch": 8,
+    "eval_seeds": 20,
+    "horizon": 48,
+    "nodes": 10,
+    "visibility": 0.45,
+    "seed": 41,
+    "device": "cpu",
+    "output": "research_2_active_probe/results/pilot"
+  },
+  "research_1_train_seed": 20260901
+}

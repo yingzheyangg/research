@@ -1,0 +1,23 @@
+{
+  "figure": "fig4_9_训练损失变化",
+  "original_log_files": 12,
+  "model_seeds": [
+    101,
+    198,
+    295
+  ],
+  "updates_per_seed": 489,
+  "plotted_seed_metric_records": 17604,
+  "source_values_verified": true,
+  "rolling_window": 20,
+  "rolling_direction": "trailing",
+  "rolling_min_periods": 1,
+  "band": "min/max over three smoothed seeds, not CI",
+  "y_scales": [
+    "linear",
+    "linear",
+    "log"
+  ],
+  "single_page_pdf": true,
+  "no_footer": true
+}

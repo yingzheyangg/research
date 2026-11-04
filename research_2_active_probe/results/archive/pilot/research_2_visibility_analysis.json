@@ -1,0 +1,32 @@
+{
+  "definition": "Delta(v)=J_no_probe(v)-J_proposed(v); positive favors probing",
+  "deltas": {
+    "0.25": {
+      "mean_delta_J0": 0.30333333333333307,
+      "ci_low": 0.14911458333333305,
+      "ci_high": 0.44499999999999973
+    },
+    "0.45": {
+      "mean_delta_J0": 0.11166666666666654,
+      "ci_low": 0.013697916666666405,
+      "ci_high": 0.21583333333333315
+    },
+    "0.7": {
+      "mean_delta_J0": 0.0470833333333334,
+      "ci_low": -0.07171874999999993,
+      "ci_high": 0.16380208333333346
+    },
+    "1.0": {
+      "mean_delta_J0": -0.02583333333333345,
+      "ci_low": -0.07791666666666672,
+      "ci_high": 0.007499999999999885
+    }
+  },
+  "nonincreasing_with_visibility": true,
+  "complete_visibility_tost": {
+    "mean_difference": -0.02583333333333345,
+    "margin": 0.1,
+    "p_tost": 0.0019881667315351237,
+    "equivalent_0.05": true
+  }
+}

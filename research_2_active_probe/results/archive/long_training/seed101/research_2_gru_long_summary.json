@@ -1,0 +1,31 @@
+{
+  "model_seed": 101,
+  "total_env_steps": 1001472,
+  "total_episodes": 31296,
+  "optimizer_steps": 7824,
+  "best_update": 25,
+  "best_checkpoint": "research_2_active_probe/results/long_training/seed101/research_2_gru_best.pt",
+  "resume_checkpoint": "research_2_active_probe/results/long_training/seed101/research_2_gru_resume.pt",
+  "validation_no_probe_cvar": 16.55417261990824,
+  "cvar_limit": 13.243338095926593,
+  "test_VaR": 48.66550268497123,
+  "test_CVaR": 61.840611757100234,
+  "test_feasible": false,
+  "test_J0": 0.8459999999999999,
+  "test_reject_rate": 0.0796875,
+  "args": {
+    "model_seed": 101,
+    "total_env_steps": 1000000,
+    "rollout_envs": 64,
+    "ppo_epochs": 4,
+    "minibatch_episodes": 16,
+    "validate_every": 25,
+    "validation_windows": 16,
+    "checkpoint_every": 25,
+    "test_windows": 20,
+    "horizon": 32,
+    "device": "cpu",
+    "resume": null,
+    "output": "research_2_active_probe/results/long_training/seed101"
+  }
+}

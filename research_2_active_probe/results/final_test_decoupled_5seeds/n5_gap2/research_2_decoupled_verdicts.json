@@ -1,0 +1,18 @@
+{
+  "n5_gap2": {
+    "P1": {
+      "delta": 0.06731770833333334,
+      "ci_low": 0.03984375,
+      "ci_high": 0.09661783854166665,
+      "pass": true,
+      "pass_bonferroni": true
+    },
+    "P2": {
+      "delta": 0.005729166666666667,
+      "ci_low": -0.0063834635416666645,
+      "ci_high": 0.016669921874999983,
+      "pass": false,
+      "pass_bonferroni": false
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "experiment": "all",
+  "trials": 30,
+  "nodes": 300,
+  "tasks_per_suite": 80,
+  "rules": [
+    "score_only",
+    "utility",
+    "match_only"
+  ],
+  "suites": [
+    "cpu",
+    "gpu",
+    "npu",
+    "network",
+    "storage",
+    "mixed"
+  ],
+  "status": "running",
+  "evidence": "synthetic mechanism validation",
+  "statistical_unit": "trial (aggregate tasks and suites within trial)",
+  "multiple_comparison_family": "all reported paired tests per experiment",
+  "separation": "fixed full nine-indicator matching and hard candidates",
+  "dimension_calibration": "score-only NDCG on disjoint training tasks",
+  "individual_ablation": "drop score indicator; renormalize frozen game weights",
+  "capacity_gate": "full indicators retained; capacity necessity is not tested"
+}

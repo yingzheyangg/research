@@ -1,0 +1,134 @@
+{
+  "gap2": {
+    "P1_vs_matched_baseline": {
+      "setting": "gap2",
+      "arm": "GRU-PPO",
+      "reference": "H-fastest+random-probe",
+      "metric": "ontime_rate_all",
+      "delta": 0.05888888888888889,
+      "ci_low": 0.043815972222222214,
+      "ci_high": 0.0739618055555556,
+      "n_windows": 300,
+      "pass": true
+    },
+    "P2_non_inferior_to_fastest_node": {
+      "setting": "gap2",
+      "arm": "GRU-PPO",
+      "reference": "GRU-PPO+fastest-node",
+      "metric": "ontime_rate_all",
+      "delta": 0.0029861111111111126,
+      "ci_low": -0.004305555555555552,
+      "ci_high": 0.010348958333333316,
+      "n_windows": 300,
+      "pass": true
+    },
+    "reported": {
+      "vs_probe_ahead": {
+        "setting": "gap2",
+        "arm": "GRU-PPO",
+        "reference": "H-probe-ahead",
+        "metric": "ontime_rate_all",
+        "delta": 0.046597222222222213,
+        "ci_low": 0.0309704861111111,
+        "ci_high": 0.062430555555555545,
+        "n_windows": 300
+      },
+      "vs_k2_ahead": {
+        "setting": "gap2",
+        "arm": "GRU-PPO",
+        "reference": "H-probe-then-place-k2+ahead",
+        "metric": "ontime_rate_all",
+        "delta": 0.02284722222222222,
+        "ci_low": 0.011111111111111117,
+        "ci_high": 0.034447916666666675,
+        "n_windows": 300
+      },
+      "vs_no_probe": {
+        "setting": "gap2",
+        "arm": "GRU-PPO",
+        "reference": "GRU-PPO-no-probe",
+        "metric": "ontime_rate_all",
+        "delta": 0.05013888888888889,
+        "ci_low": 0.042500000000000024,
+        "ci_high": 0.05777777777777775,
+        "n_windows": 300
+      }
+    },
+    "violation_vs_matched_baseline": {
+      "setting": "gap2",
+      "arm": "GRU-PPO",
+      "reference": "H-fastest+random-probe",
+      "metric": "violation_rate_true",
+      "delta": -0.07948220452387118,
+      "ci_low": -0.09865403146236479,
+      "ci_high": -0.05993928494345157,
+      "n_windows": 300
+    }
+  },
+  "gap3": {
+    "P1_vs_matched_baseline": {
+      "setting": "gap3",
+      "arm": "GRU-PPO",
+      "reference": "H-fastest+random-probe",
+      "metric": "ontime_rate_all",
+      "delta": 0.02588888888888889,
+      "ci_low": 0.013105555555555553,
+      "ci_high": 0.03855833333333332,
+      "n_windows": 300,
+      "pass": true
+    },
+    "P2_non_inferior_to_fastest_node": {
+      "setting": "gap3",
+      "arm": "GRU-PPO",
+      "reference": "GRU-PPO+fastest-node",
+      "metric": "ontime_rate_all",
+      "delta": 0.012444444444444454,
+      "ci_low": 0.0062222222222222305,
+      "ci_high": 0.01900277777777777,
+      "n_windows": 300,
+      "pass": true
+    },
+    "reported": {
+      "vs_probe_ahead": {
+        "setting": "gap3",
+        "arm": "GRU-PPO",
+        "reference": "H-probe-ahead",
+        "metric": "ontime_rate_all",
+        "delta": 0.0022222222222222235,
+        "ci_low": -0.010224999999999996,
+        "ci_high": 0.014888888888888889,
+        "n_windows": 300
+      },
+      "vs_k2_ahead": {
+        "setting": "gap3",
+        "arm": "GRU-PPO",
+        "reference": "H-probe-then-place-k2+ahead",
+        "metric": "ontime_rate_all",
+        "delta": 0.005222222222222224,
+        "ci_low": -0.007666666666666671,
+        "ci_high": 0.017555555555555557,
+        "n_windows": 300
+      },
+      "vs_no_probe": {
+        "setting": "gap3",
+        "arm": "GRU-PPO",
+        "reference": "GRU-PPO-no-probe",
+        "metric": "ontime_rate_all",
+        "delta": 0.048111111111111104,
+        "ci_low": 0.039888888888888856,
+        "ci_high": 0.05644722222222217,
+        "n_windows": 300
+      }
+    },
+    "violation_vs_matched_baseline": {
+      "setting": "gap3",
+      "arm": "GRU-PPO",
+      "reference": "H-fastest+random-probe",
+      "metric": "violation_rate_true",
+      "delta": -0.03337477954144621,
+      "ci_low": -0.04858450176366842,
+      "ci_high": -0.018624118165784822,
+      "n_windows": 300
+    }
+  }
+}

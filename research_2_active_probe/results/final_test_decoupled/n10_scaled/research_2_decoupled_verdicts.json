@@ -1,0 +1,18 @@
+{
+  "n10_scaled": {
+    "P1": {
+      "delta": 0.057870370370370364,
+      "ci_low": 0.0398766308922559,
+      "ci_high": 0.07623106060606061,
+      "pass": true,
+      "pass_bonferroni": true
+    },
+    "P2": {
+      "delta": 0.006576178451178451,
+      "ci_low": -0.001263941498316496,
+      "ci_high": 0.014099326599326596,
+      "pass": false,
+      "pass_bonferroni": false
+    }
+  }
+}

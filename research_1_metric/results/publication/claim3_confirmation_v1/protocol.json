@@ -1,0 +1,47 @@
+{
+  "status": "complete",
+  "trials": 60,
+  "nodes": 300,
+  "tasks": 600,
+  "output": "/Users/sienna/research/research_1_metric/results/publication/claim3_confirmation_v1",
+  "seed_base": 701000,
+  "dims": {
+    "C": [
+      "c_cpu",
+      "c_gpu",
+      "c_npu"
+    ],
+    "N": [
+      "b_av",
+      "q_net"
+    ],
+    "S": [
+      "q_io",
+      "m_av",
+      "q_mem",
+      "d_av"
+    ]
+  },
+  "methods": [
+    "entropy",
+    "critic",
+    "game_raw",
+    "mean_combine",
+    "equal"
+  ],
+  "static_endpoint": "all four factorial regimes, balanced six-suite tasks, score_only mean regret",
+  "dynamic_endpoint": "target .6 / queue_compete_noise / closed-loop mean_wait and mean_response_ratio",
+  "confirmation": "new independent trials; exploration results excluded from estimates",
+  "source_sha256": {
+    "run_research_1_claim3_confirmation.py": "d29f586cc9d6ac059e55d5fe5c2cc41f221696967e7f4677af218fcfe0493fc1",
+    "run_research_1_claim3_game.py": "d405d7b197938dfc544f99ef39cfdde2d83e68aed09fe5a8d3b52074995eebfb",
+    "run_research_1_claim3_factorial.py": "03c6785cf62814c152ed6dbd24e7150ce32e0eadf29e8982e0d6167418909e7c",
+    "run_research_1_dynamic_v2.py": "5e55936ca4b49142192cd35efd4fdfbedb569c3842884105012a622bedfe335c",
+    "dynamic_node_selection_v2.py": "9d6cfe91df4b4496f53a8094bcd46132ebabff02bd6bc2a01b64cc966242c3e9",
+    "run_research_1_dynamic.py": "8d69a37b519c6460b1c1a289fd1209b1f6c2865725c9e72ba1b5371f82ad1f6c",
+    "run_research_1.py": "ac5a5fe7f180a1d25bcdd1b6db69483f68d017c62d61b47abc91e72453089606",
+    "scenario.py": "c8d50c835e34df9de921c0aa6687f19c4994f35fd704c168e3634cbe69e36fe6",
+    "core.py": "349776276d0301d18ae814e289f8a4b11efdbe2031a83ec18b3c6e9052f9749b",
+    "stats.py": "854501427e871f7b96faa55f2a2a00a4f7c05e586b74575904b5b7b4d212de68"
+  }
+}

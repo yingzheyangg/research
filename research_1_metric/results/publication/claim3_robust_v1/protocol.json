@@ -1,0 +1,102 @@
+{
+  "status": "complete",
+  "trials": 30,
+  "nodes": 300,
+  "tasks": 100,
+  "bootstrap_reps": 20,
+  "seed_base": 241000,
+  "output": "/Users/sienna/research/research_1_metric/results/publication/claim3_robust_v1",
+  "dims": {
+    "C": [
+      "c_cpu",
+      "c_gpu",
+      "c_npu"
+    ],
+    "N": [
+      "b_av",
+      "q_net"
+    ],
+    "S": [
+      "q_io",
+      "m_av",
+      "q_mem",
+      "d_av"
+    ]
+  },
+  "methods": [
+    "entropy",
+    "critic",
+    "game_raw",
+    "mean_combine",
+    "equal",
+    "game_robust",
+    "mean_risk",
+    "val_single"
+  ],
+  "regimes": {
+    "high_dispersion_redundancy": {
+      "sigma_profile": "uniform",
+      "heterogeneity": 1.4,
+      "redundancy": 0.9,
+      "mix": "mixed"
+    },
+    "low_contrast_fleet": {
+      "sigma_profile": "fleet",
+      "heterogeneity": 1.0,
+      "redundancy": 0.0,
+      "mix": "mixed"
+    },
+    "gpu_workload": {
+      "sigma_profile": "uniform",
+      "heterogeneity": 1.0,
+      "redundancy": 0.5,
+      "mix": "gpu_train"
+    },
+    "mixed_heterogeneous": {
+      "sigma_profile": "uniform",
+      "heterogeneity": 1.4,
+      "redundancy": 0.5,
+      "mix": "mixed"
+    }
+  },
+  "alpha_grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.15000000000000002,
+    0.2,
+    0.25,
+    0.30000000000000004,
+    0.35000000000000003,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6000000000000001,
+    0.65,
+    0.7000000000000001,
+    0.75,
+    0.8,
+    0.8500000000000001,
+    0.9,
+    0.9500000000000001,
+    1.0
+  ],
+  "method_name": "validation-calibrated minimax combination, not a Nash/game solution",
+  "primary": "ID score_only: trial-wise max over regime empirical CVaR90 of regret",
+  "secondary": "macro mean regret, quantiles, violations; utility and ETL mixture shift",
+  "selector": "lexicographic worst CVaR90, macro mean regret, violation, proximity to 0.5, alpha",
+  "feedback": "full synthetic validation counterfactuals; never test outcomes",
+  "sampling": "same hardware/public pool; independent train/validation/test snapshot and task RNG streams",
+  "stability": "node-block bootstrap, conditional on frozen validation alpha/base choice; not full-pipeline stability",
+  "statistics": "paired trial bootstrap CI + two-sided Wilcoxon; Holm family per split/rule",
+  "superiority": "require negative paired CI upper bound AND Holm p<0.05 on primary endpoint",
+  "necessity": "compare robust with raw, entropy, critic, mean, equal, val_single and mean_risk; endpoints allowed",
+  "source_sha256": {
+    "run_research_1_claim3_game.py": "d405d7b197938dfc544f99ef39cfdde2d83e68aed09fe5a8d3b52074995eebfb",
+    "core.py": "349776276d0301d18ae814e289f8a4b11efdbe2031a83ec18b3c6e9052f9749b",
+    "scenario.py": "c8d50c835e34df9de921c0aa6687f19c4994f35fd704c168e3634cbe69e36fe6",
+    "stats.py": "854501427e871f7b96faa55f2a2a00a4f7c05e586b74575904b5b7b4d212de68",
+    "run_research_1.py": "ac5a5fe7f180a1d25bcdd1b6db69483f68d017c62d61b47abc91e72453089606"
+  }
+}

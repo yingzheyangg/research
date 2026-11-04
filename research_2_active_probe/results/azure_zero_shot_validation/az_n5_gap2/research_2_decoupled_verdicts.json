@@ -1,0 +1,18 @@
+{
+  "az_n5_gap2": {
+    "P1": {
+      "delta": 0.07597222222222223,
+      "ci_low": 0.060277777777777784,
+      "ci_high": 0.09146006944444444,
+      "pass": true,
+      "pass_bonferroni": true
+    },
+    "P2": {
+      "delta": 0.005208333333333335,
+      "ci_low": -0.0007656250000000009,
+      "ci_high": 0.01090277777777778,
+      "pass": false,
+      "pass_bonferroni": false
+    }
+  }
+}

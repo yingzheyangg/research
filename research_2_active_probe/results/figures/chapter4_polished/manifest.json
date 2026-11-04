@@ -1,0 +1,1257 @@
+[
+  {
+    "name": "fig4_1_信息缺口与探测价值",
+    "kind": "分组柱状图＋95%误差棒",
+    "caption": "探索性信息缺口比较。Alibaba 测试块，读取登记确认实验中的描述性结果，不构成新增登记检验。准时完成率的分母含全部到达任务，拒绝及未服务计不准时。GRU含3个训练种子（101、198、295），先按窗口平均；启发式每窗口1条。每设置窗口数依次96、300、198、99。柱高为窗口均值，误差棒为按窗口重采样2000次（种子20261023）的点态95%百分位区间，仅表示窗口抽样不确定性。纵轴为0–100%，颜色和纹理区分方法。揭示状态为信息参照，不是严格最优性能上界。",
+    "size_inches": [
+      6.3,
+      3.7
+    ],
+    "width_mm": 160.0,
+    "sources": [
+      "final_test_decoupled/<regime>/research_2_decoupled_episodes.csv"
+    ],
+    "layout_issues": [],
+    "files": {
+      "png": "figures/fig4_1_信息缺口与探测价值.png",
+      "pdf": "figures/fig4_1_信息缺口与探测价值.pdf",
+      "svg": "figures/fig4_1_信息缺口与探测价值.svg"
+    },
+    "data_file": "data/fig4_1_信息缺口与探测价值_data.csv",
+    "grayscale_file": "audit/grayscale/fig4_1_信息缺口与探测价值_grayscale.png",
+    "body_notes": [
+      "Alibaba 测试块；柱高为窗口均值，误差棒为 95% bootstrap 区间。\n模型先按窗口平均；窗口数依次为 96、300、198、99；纵轴从零开始。"
+    ],
+    "axes": [
+      {
+        "panel": "",
+        "title": "",
+        "x_label": "实验设置",
+        "y_label": "全到达任务准时完成率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -0.6,
+          3.6
+        ],
+        "y_limits": [
+          0.0,
+          100.0
+        ],
+        "x_tick_labels": [
+          "R5-2",
+          "R5-3",
+          "R10",
+          "R20"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-20}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{40}$",
+          "$\\mathdefault{60}$",
+          "$\\mathdefault{80}$",
+          "$\\mathdefault{100}$",
+          "$\\mathdefault{120}$"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fig4_2_联合调度器主结果",
+    "kind": "双面板分组柱状图＋95%误差棒＋种子均值",
+    "caption": "Alibaba 测试块上的三控制器描述性比较。分组柱状图，两个面板纵轴均从零开始；颜色与纹理区分方法。柱高和误差棒为均值及窗口bootstrap点态95%区间，窗口数同图4-1；小空心圆为模型种子101、198、295分别在相同窗口上的均值，不作为独立窗口样本，也不把窗口区间称为跨种子区间。匹配基线没有模型种子。接纳任务违约率按真实完成结果计算，分母为未被拒绝任务，未服务与溢出计为违约；本图不由两臂各自区间的重叠判断显著性，配对P1/P2差值及校正区间见图4-8。",
+    "size_inches": [
+      6.3,
+      3.9
+    ],
+    "width_mm": 160.0,
+    "sources": [
+      "final_test_decoupled/<regime>/research_2_decoupled_episodes.csv"
+    ],
+    "layout_issues": [],
+    "files": {
+      "png": "figures/fig4_2_联合调度器主结果.png",
+      "pdf": "figures/fig4_2_联合调度器主结果.pdf",
+      "svg": "figures/fig4_2_联合调度器主结果.svg"
+    },
+    "data_file": "data/fig4_2_联合调度器主结果_data.csv",
+    "grayscale_file": "audit/grayscale/fig4_2_联合调度器主结果_grayscale.png",
+    "body_notes": [
+      "Alibaba 测试块；柱高及误差棒：均值与窗口 bootstrap 95% 区间。\n小空心圆：3 个模型种子的各自均值（非独立窗口样本）；P1/P2 差值区间见图 4-8。"
+    ],
+    "axes": [
+      {
+        "panel": "a",
+        "title": "准时完成率",
+        "x_label": "实验设置",
+        "y_label": "全到达任务准时完成率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -0.6,
+          3.6
+        ],
+        "y_limits": [
+          0.0,
+          100.0
+        ],
+        "x_tick_labels": [
+          "R5-2",
+          "R5-3",
+          "R10",
+          "R20"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-20}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{40}$",
+          "$\\mathdefault{60}$",
+          "$\\mathdefault{80}$",
+          "$\\mathdefault{100}$",
+          "$\\mathdefault{120}$"
+        ]
+      },
+      {
+        "panel": "b",
+        "title": "接纳任务违约率",
+        "x_label": "实验设置",
+        "y_label": "接纳任务违约率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -0.6,
+          3.6
+        ],
+        "y_limits": [
+          0.0,
+          25.0
+        ],
+        "x_tick_labels": [
+          "R5-2",
+          "R5-3",
+          "R10",
+          "R20"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-5}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{5}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{15}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{25}$",
+          "$\\mathdefault{30}$"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fig4_3_ε前沿与控制器",
+    "kind": "参数扫描折线＋控制器散点",
+    "caption": "Alibaba 测试块的探索性风险—准时完成率权衡。每点为先按窗口平均模型种子后计算的窗口均值；覆盖规则按ε=0.02、0.05、0.1、0.2、0.3、0.5的顺序连线，仅表示参数扫描路径，既非时间轨迹、回归拟合，也非严格Pareto前沿。为可读性只标注ε=0.02、0.1、0.5。各面板为不同范围的局部放大，非零起点用斜线标示，相关范围和限制在正文说明中交代；不同面板距离和斜率不可直接比较。本图不含不确定性区间，不单独据此作显著性判断。",
+    "size_inches": [
+      6.3,
+      5.4
+    ],
+    "width_mm": 160.0,
+    "sources": [
+      "final_test_decoupled/<regime>/research_2_decoupled_episodes.csv"
+    ],
+    "layout_issues": [],
+    "files": {
+      "png": "figures/fig4_3_ε前沿与控制器.png",
+      "pdf": "figures/fig4_3_ε前沿与控制器.pdf",
+      "svg": "figures/fig4_3_ε前沿与控制器.svg"
+    },
+    "data_file": "data/fig4_3_ε前沿与控制器_data.csv",
+    "grayscale_file": "audit/grayscale/fig4_3_ε前沿与控制器_grayscale.png",
+    "body_notes": [
+      "局部放大：各面板坐标范围不同，原点处斜线表示非零起点。\n连线仅为 ε 扫描路径；ε = 0.02、0.05、0.1、0.2、0.3、0.5，不表示拟合或置信带。"
+    ],
+    "axes": [
+      {
+        "panel": "a",
+        "title": "R5-2",
+        "x_label": "接纳任务违约率（%）",
+        "y_label": "全到达任务准时完成率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          1.4394967590280094,
+          27.37082839035964
+        ],
+        "y_limits": [
+          69.05381944444444,
+          78.7517361111111
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{8}$",
+          "$\\mathdefault{16}$",
+          "$\\mathdefault{24}$",
+          "$\\mathdefault{32}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{67.5}$",
+          "$\\mathdefault{70.0}$",
+          "$\\mathdefault{72.5}$",
+          "$\\mathdefault{75.0}$",
+          "$\\mathdefault{77.5}$",
+          "$\\mathdefault{80.0}$"
+        ]
+      },
+      {
+        "panel": "b",
+        "title": "R5-3",
+        "x_label": "接纳任务违约率（%）",
+        "y_label": "全到达任务准时完成率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          23.243802910052917
+        ],
+        "y_limits": [
+          69.79722222222222,
+          79.22155555555555
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{6}$",
+          "$\\mathdefault{12}$",
+          "$\\mathdefault{18}$",
+          "$\\mathdefault{24}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{67.5}$",
+          "$\\mathdefault{70.0}$",
+          "$\\mathdefault{72.5}$",
+          "$\\mathdefault{75.0}$",
+          "$\\mathdefault{77.5}$",
+          "$\\mathdefault{80.0}$"
+        ]
+      },
+      {
+        "panel": "c",
+        "title": "R10",
+        "x_label": "接纳任务违约率（%）",
+        "y_label": "全到达任务准时完成率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          6.174413533642829,
+          20.907013608843496
+        ],
+        "y_limits": [
+          73.3599010942761,
+          87.17981902356901
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{4}$",
+          "$\\mathdefault{8}$",
+          "$\\mathdefault{12}$",
+          "$\\mathdefault{16}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{24}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{72}$",
+          "$\\mathdefault{76}$",
+          "$\\mathdefault{80}$",
+          "$\\mathdefault{84}$",
+          "$\\mathdefault{88}$"
+        ]
+      },
+      {
+        "panel": "d",
+        "title": "R20",
+        "x_label": "接纳任务违约率（%）",
+        "y_label": "全到达任务准时完成率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          7.502116338969405,
+          13.887451047992581
+        ],
+        "y_limits": [
+          79.27188552188552,
+          90.99600168350167
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{6}$",
+          "$\\mathdefault{8}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{12}$",
+          "$\\mathdefault{14}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{78}$",
+          "$\\mathdefault{81}$",
+          "$\\mathdefault{84}$",
+          "$\\mathdefault{87}$",
+          "$\\mathdefault{90}$",
+          "$\\mathdefault{93}$"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fig4_4_探测规则分解",
+    "kind": "双面板配对差值点区间图",
+    "caption": "探索性验证块诊断：同一训练好的GRU调度器替换探测头。左图各设置全预算随机参照；右图R5的随机和覆盖规则都限制为7次，学到的探测头保持原控制器。点为按窗口配对、模型种子先平均的准时完成率差（pp）；横线为已有输出的2000次bootstrap点态95%区间（种子20261023），n窗口数随设置为96、200、118、59，实际以同名data.csv为准。右图是预算匹配诊断，不是独立确认性检验。区间跨零不等于两方法等效。",
+    "size_inches": [
+      6.3,
+      3.6
+    ],
+    "width_mm": 160.0,
+    "sources": [
+      "diagnostics/probe_decomposition_<regime>/research_2_decomposition_paired.csv"
+    ],
+    "layout_issues": [],
+    "files": {
+      "png": "figures/fig4_4_探测规则分解.png",
+      "pdf": "figures/fig4_4_探测规则分解.pdf",
+      "svg": "figures/fig4_4_探测规则分解.svg"
+    },
+    "data_file": "data/fig4_4_探测规则分解_data.csv",
+    "grayscale_file": "audit/grayscale/fig4_4_探测规则分解_grayscale.png",
+    "body_notes": [
+      "验证块诊断；同一 GRU 调度器，仅替换探测规则。\n点为配对均值差，横线为 95% bootstrap 区间；零线表示与随机探测相同。"
+    ],
+    "axes": [
+      {
+        "panel": "a",
+        "title": "全预算比较",
+        "x_label": "相对随机探测的准时完成率差（pp）",
+        "y_label": "实验设置",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -3.0,
+          4.0
+        ],
+        "y_limits": [
+          3.5,
+          -0.5
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-4}$",
+          "$\\mathdefault{-3}$",
+          "$\\mathdefault{-2}$",
+          "$\\mathdefault{-1}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{1}$",
+          "$\\mathdefault{2}$",
+          "$\\mathdefault{3}$",
+          "$\\mathdefault{4}$",
+          "$\\mathdefault{5}$"
+        ],
+        "y_tick_labels": [
+          "R5-2",
+          "R5-3",
+          "R10",
+          "R20"
+        ]
+      },
+      {
+        "panel": "b",
+        "title": "R5 次数匹配（7 次）",
+        "x_label": "相对随机探测的准时完成率差（pp）",
+        "y_label": "实验设置",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -3.0,
+          4.0
+        ],
+        "y_limits": [
+          1.5,
+          -0.5
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-4}$",
+          "$\\mathdefault{-3}$",
+          "$\\mathdefault{-2}$",
+          "$\\mathdefault{-1}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{1}$",
+          "$\\mathdefault{2}$",
+          "$\\mathdefault{3}$",
+          "$\\mathdefault{4}$",
+          "$\\mathdefault{5}$"
+        ],
+        "y_tick_labels": [
+          "R5-2",
+          "R5-3"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fig4_5_准入方式的违约率与拒绝率",
+    "kind": "四面板参数权衡折线图",
+    "caption": "验证块上机会准入与点估计准入的描述性权衡。每点为已有summary输出的均值，未画误差带。颜色区分准入方式，实线圆点为规则调度器，虚线方点为GRU；依准入参数顺序连线（不是按数据表现重排）。四面板使用相同尺度。模型种子先按窗口平均；n窗口数为96、200、118、59。该图不含今天新增的校准处理；已另列补图S4-1。尾部风险未在本图表示，不能把违约率改善外推为CVaR改善。",
+    "size_inches": [
+      6.3,
+      5.4
+    ],
+    "width_mm": 160.0,
+    "sources": [
+      "diagnostics/admission_current_<regime>/research_2_admission_summary.csv"
+    ],
+    "layout_issues": [],
+    "files": {
+      "png": "figures/fig4_5_准入方式的违约率与拒绝率.png",
+      "pdf": "figures/fig4_5_准入方式的违约率与拒绝率.pdf",
+      "svg": "figures/fig4_5_准入方式的违约率与拒绝率.svg"
+    },
+    "data_file": "data/fig4_5_准入方式的违约率与拒绝率_data.csv",
+    "grayscale_file": "audit/grayscale/fig4_5_准入方式的违约率与拒绝率_grayscale.png",
+    "body_notes": [
+      "验证块探索性诊断（未校准信念）；连线按准入参数顺序连接。\n此图为描述性权衡，不由曲线距离直接推断显著性；校准后的匹配拒绝率比较见补图 S4-1。"
+    ],
+    "axes": [
+      {
+        "panel": "a",
+        "title": "R5-2",
+        "x_label": "拒绝率（%）",
+        "y_label": "接纳任务违约率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          35.0
+        ],
+        "y_limits": [
+          0.0,
+          35.0
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{30}$",
+          "$\\mathdefault{40}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{30}$",
+          "$\\mathdefault{40}$"
+        ]
+      },
+      {
+        "panel": "b",
+        "title": "R5-3",
+        "x_label": "拒绝率（%）",
+        "y_label": "接纳任务违约率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          35.0
+        ],
+        "y_limits": [
+          0.0,
+          35.0
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{30}$",
+          "$\\mathdefault{40}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{30}$",
+          "$\\mathdefault{40}$"
+        ]
+      },
+      {
+        "panel": "c",
+        "title": "R10",
+        "x_label": "拒绝率（%）",
+        "y_label": "接纳任务违约率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          35.0
+        ],
+        "y_limits": [
+          0.0,
+          35.0
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{30}$",
+          "$\\mathdefault{40}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{30}$",
+          "$\\mathdefault{40}$"
+        ]
+      },
+      {
+        "panel": "d",
+        "title": "R20",
+        "x_label": "拒绝率（%）",
+        "y_label": "接纳任务违约率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          35.0
+        ],
+        "y_limits": [
+          0.0,
+          35.0
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{30}$",
+          "$\\mathdefault{40}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{30}$",
+          "$\\mathdefault{40}$"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fig4_6_信念可靠性",
+    "kind": "四面板可靠性折线图",
+    "caption": "验证块、关闭准入时的未校准可靠性图。每点对应已有reliability.csv中的一个非空概率箱，横坐标为箱内平均预测可行概率，纵坐标为节点放置事件中未被判为错误接纳的比例；此判定不同于全部到达任务的端到端准时完成率。虚点对角线为理想校准。横纵坐标指标取值均为0–1，绘图边界留白至1.02以完整显示边缘标记，等比例显示；连线只引导阅读相邻概率箱，不是拟合。箱内placements及箱边界保存在同名data.csv中；这些放置事件存在窗口内相关性，不能当作独立样本推算二项区间。源数据没有分箱区间，本图不编造误差棒。过度自信来源见补图S4-2。",
+    "size_inches": [
+      6.3,
+      5.5
+    ],
+    "width_mm": 160.0,
+    "sources": [
+      "diagnostics/admission_current_<regime>/research_2_admission_reliability.csv"
+    ],
+    "layout_issues": [],
+    "files": {
+      "png": "figures/fig4_6_信念可靠性.png",
+      "pdf": "figures/fig4_6_信念可靠性.pdf",
+      "svg": "figures/fig4_6_信念可靠性.svg"
+    },
+    "data_file": "data/fig4_6_信念可靠性_data.csv",
+    "grayscale_file": "audit/grayscale/fig4_6_信念可靠性_grayscale.png",
+    "body_notes": [
+      "验证块探索性诊断；关闭准入，使用未校准信念。\n点为概率分箱内的聚合比例；低于对角线表示过度自信。各箱 placements 数见同名数据表。"
+    ],
+    "axes": [
+      {
+        "panel": "a",
+        "title": "R5-2",
+        "x_label": "预测可行概率",
+        "y_label": "实际可行比例",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          1.02
+        ],
+        "y_limits": [
+          0.0,
+          1.02
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-0.2}$",
+          "$\\mathdefault{0.0}$",
+          "$\\mathdefault{0.2}$",
+          "$\\mathdefault{0.4}$",
+          "$\\mathdefault{0.6}$",
+          "$\\mathdefault{0.8}$",
+          "$\\mathdefault{1.0}$",
+          "$\\mathdefault{1.2}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-0.2}$",
+          "$\\mathdefault{0.0}$",
+          "$\\mathdefault{0.2}$",
+          "$\\mathdefault{0.4}$",
+          "$\\mathdefault{0.6}$",
+          "$\\mathdefault{0.8}$",
+          "$\\mathdefault{1.0}$",
+          "$\\mathdefault{1.2}$"
+        ]
+      },
+      {
+        "panel": "b",
+        "title": "R5-3",
+        "x_label": "预测可行概率",
+        "y_label": "实际可行比例",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          1.02
+        ],
+        "y_limits": [
+          0.0,
+          1.02
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-0.2}$",
+          "$\\mathdefault{0.0}$",
+          "$\\mathdefault{0.2}$",
+          "$\\mathdefault{0.4}$",
+          "$\\mathdefault{0.6}$",
+          "$\\mathdefault{0.8}$",
+          "$\\mathdefault{1.0}$",
+          "$\\mathdefault{1.2}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-0.2}$",
+          "$\\mathdefault{0.0}$",
+          "$\\mathdefault{0.2}$",
+          "$\\mathdefault{0.4}$",
+          "$\\mathdefault{0.6}$",
+          "$\\mathdefault{0.8}$",
+          "$\\mathdefault{1.0}$",
+          "$\\mathdefault{1.2}$"
+        ]
+      },
+      {
+        "panel": "c",
+        "title": "R10",
+        "x_label": "预测可行概率",
+        "y_label": "实际可行比例",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          1.02
+        ],
+        "y_limits": [
+          0.0,
+          1.02
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-0.2}$",
+          "$\\mathdefault{0.0}$",
+          "$\\mathdefault{0.2}$",
+          "$\\mathdefault{0.4}$",
+          "$\\mathdefault{0.6}$",
+          "$\\mathdefault{0.8}$",
+          "$\\mathdefault{1.0}$",
+          "$\\mathdefault{1.2}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-0.2}$",
+          "$\\mathdefault{0.0}$",
+          "$\\mathdefault{0.2}$",
+          "$\\mathdefault{0.4}$",
+          "$\\mathdefault{0.6}$",
+          "$\\mathdefault{0.8}$",
+          "$\\mathdefault{1.0}$",
+          "$\\mathdefault{1.2}$"
+        ]
+      },
+      {
+        "panel": "d",
+        "title": "R20",
+        "x_label": "预测可行概率",
+        "y_label": "实际可行比例",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          1.02
+        ],
+        "y_limits": [
+          0.0,
+          1.02
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-0.2}$",
+          "$\\mathdefault{0.0}$",
+          "$\\mathdefault{0.2}$",
+          "$\\mathdefault{0.4}$",
+          "$\\mathdefault{0.6}$",
+          "$\\mathdefault{0.8}$",
+          "$\\mathdefault{1.0}$",
+          "$\\mathdefault{1.2}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-0.2}$",
+          "$\\mathdefault{0.0}$",
+          "$\\mathdefault{0.2}$",
+          "$\\mathdefault{0.4}$",
+          "$\\mathdefault{0.6}$",
+          "$\\mathdefault{0.8}$",
+          "$\\mathdefault{1.0}$",
+          "$\\mathdefault{1.2}$"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fig4_7_探测对象余量",
+    "kind": "配对差值点区间图",
+    "caption": "训练块上的探索性探测目标余量分析。规则调度器，探测预算K=4或12；与同设置的随机探测按200个窗口配对。点为准时完成率差（pp），横线为2000次窗口bootstrap点态95%区间（种子20261023）。看真值误差最大的探测规则只是启发式oracle，不是最优策略也不是严格上界；其结果可能低于随机探测，不应删除负结果。",
+    "size_inches": [
+      6.3,
+      3.6
+    ],
+    "width_mm": 160.0,
+    "sources": [
+      "diagnostics/probe_target_headroom/research_2_target_paired.csv"
+    ],
+    "layout_issues": [],
+    "files": {
+      "png": "figures/fig4_7_探测对象余量.png",
+      "pdf": "figures/fig4_7_探测对象余量.pdf",
+      "svg": "figures/fig4_7_探测对象余量.svg"
+    },
+    "data_file": "data/fig4_7_探测对象余量_data.csv",
+    "grayscale_file": "audit/grayscale/fig4_7_探测对象余量_grayscale.png",
+    "body_notes": [
+      "训练块探索性诊断；规则调度器，200 个配对窗口。\n点为均值差，横线为窗口 bootstrap 95% 区间；启发式 oracle 不是严格性能上界。"
+    ],
+    "axes": [
+      {
+        "panel": "",
+        "title": "",
+        "x_label": "相对随机探测的准时完成率差（pp）",
+        "y_label": "实验设置与探测预算",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -5.0,
+          6.0
+        ],
+        "y_limits": [
+          3.5,
+          -0.5
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-6}$",
+          "$\\mathdefault{-4}$",
+          "$\\mathdefault{-2}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{2}$",
+          "$\\mathdefault{4}$",
+          "$\\mathdefault{6}$",
+          "$\\mathdefault{8}$"
+        ],
+        "y_tick_labels": [
+          "R5-2，K=4",
+          "R5-2，K=12",
+          "R10，K=4",
+          "R10，K=12"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fig4_8_跨规模与跨trace",
+    "kind": "双面板配对差值点区间图（含多重比较校正）",
+    "caption": "P1与P2测试块配对准时完成率差（pp）。点为先平均3个模型种子后的窗口配对均值差；粗横线为2000次窗口bootstrap点态95%区间（种子20261023）；细横线为源comparison.csv的bonf_low/bonf_high（按协议8项检验Bonferroni校正）。未重新估计校正区间。不同面板横轴范围不同，不能比较视觉长度。Alibaba窗口数96/300/198/99，Azure零样本300/300/196/98，Azure重训R10为196，均见data.csv。Azure重训仅R10；同一批Azure测试行在重训实验中第二次使用，对象是新模型，不能当作独立数据复现。5种子事后补充未混入本图。",
+    "size_inches": [
+      6.3,
+      3.9
+    ],
+    "width_mm": 160.0,
+    "sources": [
+      "final_test_decoupled/<regime>/research_2_decoupled_comparisons.csv",
+      "final_test_azure_zero_shot/<regime>/research_2_decoupled_comparisons.csv",
+      "final_test_azure_trained/az_n10_trained/research_2_decoupled_comparisons.csv"
+    ],
+    "layout_issues": [],
+    "files": {
+      "png": "figures/fig4_8_跨规模与跨trace.png",
+      "pdf": "figures/fig4_8_跨规模与跨trace.pdf",
+      "svg": "figures/fig4_8_跨规模与跨trace.svg"
+    },
+    "data_file": "data/fig4_8_跨规模与跨trace_data.csv",
+    "grayscale_file": "audit/grayscale/fig4_8_跨规模与跨trace_grayscale.png",
+    "body_notes": [
+      "测试块登记检验；粗线：95% 区间，细线：源表 Bonferroni 校正区间。\n模型种子先按窗口平均；Azure 重训复用了零样本实验的测试行，不是独立测试集。"
+    ],
+    "axes": [
+      {
+        "panel": "a",
+        "title": "P1：解耦 − 匹配基线",
+        "x_label": "准时完成率差（pp）",
+        "y_label": "实验设置",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -1.0,
+          12.0
+        ],
+        "y_limits": [
+          3.5,
+          -0.5
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-2}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{2}$",
+          "$\\mathdefault{4}$",
+          "$\\mathdefault{6}$",
+          "$\\mathdefault{8}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{12}$",
+          "$\\mathdefault{14}$"
+        ],
+        "y_tick_labels": [
+          "R5-2",
+          "R5-3",
+          "R10",
+          "R20"
+        ]
+      },
+      {
+        "panel": "b",
+        "title": "P2：解耦 − 自身探测头",
+        "x_label": "准时完成率差（pp）",
+        "y_label": "实验设置",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -2.0,
+          4.0
+        ],
+        "y_limits": [
+          3.5,
+          -0.5
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-3}$",
+          "$\\mathdefault{-2}$",
+          "$\\mathdefault{-1}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{1}$",
+          "$\\mathdefault{2}$",
+          "$\\mathdefault{3}$",
+          "$\\mathdefault{4}$",
+          "$\\mathdefault{5}$"
+        ],
+        "y_tick_labels": [
+          "R5-2",
+          "R5-3",
+          "R10",
+          "R20"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fig4_9_训练损失变化",
+    "kind": "三面板训练损失折线图（原始轨迹＋20更新滑动均值及种子范围）",
+    "caption": "训练过程诊断，不是测试块性能证据。四个Alibaba设置R5-2、R5-3、R10、R20各使用原登记模型种子101、198、295，不含事后种子392、489或Azure模型。横轴为PPO 更新次数update=1–489，每条轨迹覆盖4,005,888个环境步。三个面板分别直接读取loss、actor_loss、cost_value_loss，均为每次更新的优化日志统计，不重新计算训练损失。浅细线为全部3个种子的原始轨迹；粗线为先对每个种子做尾随20次更新滑动平均、再对3种子求算术均值；前19次用实际已有更新数计算，不补值、不删去初期峰值。浅色带为3个已平滑种子的最小值至最大值，仅描述已观测种子范围，不是SD、SEM或置信区间。成本价值损失严格为正、跨数量级，故仅(c)用对数纵轴；(a)(b)用线性纵轴，策略损失允许负值。各设置训练目标尺度可能不同，绝对损失值不能直接用来排名策略性能。总损失含策略、多个价值/风险辅助损失及熵项，不等于(b)+(c)，也不是单一服务成本。学习率与熵系数随训练衰减；损失曲线及策略损失趋近零均不单独证明性能收敛、风险约束有效或测试优势。最终检查点由验证表现选择，不一定是最后一次更新或最低损失处；本图展示完整训练过程，不用损失重新选择检查点。",
+    "size_inches": [
+      6.3,
+      7.2
+    ],
+    "width_mm": 160.0,
+    "sources": [
+      "stage2_n5g2_nofree/vis0.2/gru_annealB_seed101/research_2_stage2_training.csv",
+      "stage2_n5g2_nofree/vis0.2/gru_annealB_seed198/research_2_stage2_training.csv",
+      "stage2_n5g2_nofree/vis0.2/gru_annealB_seed295/research_2_stage2_training.csv",
+      "stage2_n5g3_nofree/vis0.2/gru_annealB_seed101/research_2_stage2_training.csv",
+      "stage2_n5g3_nofree/vis0.2/gru_annealB_seed198/research_2_stage2_training.csv",
+      "stage2_n5g3_nofree/vis0.2/gru_annealB_seed295/research_2_stage2_training.csv",
+      "stage2_n10s/vis0.2/gru_annealB_seed101/research_2_stage2_training.csv",
+      "stage2_n10s/vis0.2/gru_annealB_seed198/research_2_stage2_training.csv",
+      "stage2_n10s/vis0.2/gru_annealB_seed295/research_2_stage2_training.csv",
+      "stage2_n20s/vis0.2/gru_annealB_seed101/research_2_stage2_training.csv",
+      "stage2_n20s/vis0.2/gru_annealB_seed198/research_2_stage2_training.csv",
+      "stage2_n20s/vis0.2/gru_annealB_seed295/research_2_stage2_training.csv"
+    ],
+    "layout_issues": [],
+    "files": {
+      "png": "figures/fig4_9_训练损失变化.png",
+      "pdf": "figures/fig4_9_训练损失变化.pdf",
+      "svg": "figures/fig4_9_训练损失变化.svg"
+    },
+    "data_file": "data/fig4_9_训练损失变化_data.csv",
+    "grayscale_file": "audit/grayscale/fig4_9_训练损失变化_grayscale.png",
+    "body_notes": [],
+    "axes": [
+      {
+        "panel": "a",
+        "title": "总训练损失",
+        "x_label": "PPO 更新次数",
+        "y_label": "总训练损失",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          500.0
+        ],
+        "y_limits": [
+          0.0,
+          27.50860020858054
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-100}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{100}$",
+          "$\\mathdefault{200}$",
+          "$\\mathdefault{300}$",
+          "$\\mathdefault{400}$",
+          "$\\mathdefault{500}$",
+          "$\\mathdefault{600}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{8}$",
+          "$\\mathdefault{16}$",
+          "$\\mathdefault{24}$",
+          "$\\mathdefault{32}$"
+        ]
+      },
+      {
+        "panel": "b",
+        "title": "策略损失",
+        "x_label": "PPO 更新次数",
+        "y_label": "策略损失",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          500.0
+        ],
+        "y_limits": [
+          -0.014679848290325027,
+          0.007288757559945225
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-100}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{100}$",
+          "$\\mathdefault{200}$",
+          "$\\mathdefault{300}$",
+          "$\\mathdefault{400}$",
+          "$\\mathdefault{500}$",
+          "$\\mathdefault{600}$"
+        ],
+        "y_tick_labels": [
+          "-0.018",
+          "-0.012",
+          "-0.006",
+          "0.000",
+          "0.006",
+          "0.012"
+        ]
+      },
+      {
+        "panel": "c",
+        "title": "成本价值损失",
+        "x_label": "PPO 更新次数",
+        "y_label": "成本价值损失（对数刻度）",
+        "x_scale": "linear",
+        "y_scale": "log",
+        "x_limits": [
+          0.0,
+          500.0
+        ],
+        "y_limits": [
+          0.0032060571979735312,
+          1.9512885032438916
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-100}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{100}$",
+          "$\\mathdefault{200}$",
+          "$\\mathdefault{300}$",
+          "$\\mathdefault{400}$",
+          "$\\mathdefault{500}$",
+          "$\\mathdefault{600}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{10^{-3}}$",
+          "$\\mathdefault{10^{-2}}$",
+          "$\\mathdefault{10^{-1}}$",
+          "$\\mathdefault{10^{0}}$",
+          "$\\mathdefault{10^{1}}$"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "supp4_1_校准后匹配拒绝率比较",
+    "kind": "四面板配对差值折线＋误差棒",
+    "caption": "最新事后诊断，不是登记确认性证据。仅标准差放大系数在训练块0–99窗口按规则调度器关闭准入的Brier分数选择，系数依次2、1.5、2、1，评估来自隔离的验证窗口，测试块未使用。R20最优系数为1，实际未放大。直接读取匹配拒绝率差值表，未重新拟合或把不同拒绝率硬比较。纵轴为校准机会准入减点估计准入的接纳任务违约率差（pp），负值更好；连线按拒绝率网格连接。误差棒为源表2000次窗口配对bootstrap点态95%区间（模型种子先平均），不是全曲线同时置信带、也未作多重校正；n=96/200/118/59。本图仅表示违约率，不支持CVaR尾部改善的结论。",
+    "size_inches": [
+      6.3,
+      5.4
+    ],
+    "width_mm": 160.0,
+    "sources": [
+      "diagnostics/admission_calibrated_<regime>/research_2_admission_matched_rejection.csv",
+      "diagnostics/admission_calibrated_<regime>/research_2_calibrated_protocol.json"
+    ],
+    "layout_issues": [],
+    "files": {
+      "png": "figures/supp4_1_校准后匹配拒绝率比较.png",
+      "pdf": "figures/supp4_1_校准后匹配拒绝率比较.pdf",
+      "svg": "figures/supp4_1_校准后匹配拒绝率比较.svg"
+    },
+    "data_file": "data/supp4_1_校准后匹配拒绝率比较_data.csv",
+    "grayscale_file": "audit/grayscale/supp4_1_校准后匹配拒绝率比较_grayscale.png",
+    "body_notes": [
+      "事后校准诊断；差值 = 校准机会准入 − 点估计准入（负值表示违约率更低）。\n误差棒为配对 bootstrap 点态 95% 区间，非同时置信带；n = 96、200、118、59 个验证窗口。"
+    ],
+    "axes": [
+      {
+        "panel": "a",
+        "title": "R5-2（标准差 × 2）",
+        "x_label": "匹配拒绝率（%）",
+        "y_label": "接纳任务违约率差（pp）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          35.0
+        ],
+        "y_limits": [
+          -20.0,
+          5.0
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{30}$",
+          "$\\mathdefault{40}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-25}$",
+          "$\\mathdefault{-20}$",
+          "$\\mathdefault{-15}$",
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{-5}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{5}$",
+          "$\\mathdefault{10}$"
+        ]
+      },
+      {
+        "panel": "b",
+        "title": "R5-3（标准差 × 1.5）",
+        "x_label": "匹配拒绝率（%）",
+        "y_label": "接纳任务违约率差（pp）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          35.0
+        ],
+        "y_limits": [
+          -20.0,
+          5.0
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{30}$",
+          "$\\mathdefault{40}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-25}$",
+          "$\\mathdefault{-20}$",
+          "$\\mathdefault{-15}$",
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{-5}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{5}$",
+          "$\\mathdefault{10}$"
+        ]
+      },
+      {
+        "panel": "c",
+        "title": "R10（标准差 × 2）",
+        "x_label": "匹配拒绝率（%）",
+        "y_label": "接纳任务违约率差（pp）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          35.0
+        ],
+        "y_limits": [
+          -20.0,
+          5.0
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{30}$",
+          "$\\mathdefault{40}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-25}$",
+          "$\\mathdefault{-20}$",
+          "$\\mathdefault{-15}$",
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{-5}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{5}$",
+          "$\\mathdefault{10}$"
+        ]
+      },
+      {
+        "panel": "d",
+        "title": "R20（标准差 × 1）",
+        "x_label": "匹配拒绝率（%）",
+        "y_label": "接纳任务违约率差（pp）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          35.0
+        ],
+        "y_limits": [
+          -20.0,
+          5.0
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{30}$",
+          "$\\mathdefault{40}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-25}$",
+          "$\\mathdefault{-20}$",
+          "$\\mathdefault{-15}$",
+          "$\\mathdefault{-10}$",
+          "$\\mathdefault{-5}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{5}$",
+          "$\\mathdefault{10}$"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "supp4_2_队列等待与过度自信",
+    "kind": "双面板分组柱状图（聚合统计，无虚构区间）",
+    "caption": "最新训练块事后来源诊断。运行脚本默认训练窗口0–99，规则调度器、关闭准入；三种信息条件是普通信念、揭示真实队列、揭示节点状态。左图在各臂预测概率≥0.99的放置中计算平均预测概率减实际可行比例（pp），正值表示过度自信、负值表示低估；绝对值越小表示该分箱校准越接近；右图为各臂所有放置的Brier分数，越低越好。两指标总体不同、不可混为同一分母。每个面板使用分组柱状图，纵轴从零开始；颜色与纹理区分信息条件。柱高为聚合统计量，不是多次重复的均值。源CSV只有12条聚合记录，placements不是独立重复，本图不构造SD/SEM/CI、不作显著性标记。各臂放置集合和高置信箱成员不同，不能把点间差解释为同一批任务上的配对因果效应。揭示队列使高置信箱差缩至约1.7–3.2pp（普通信念约12.9–19.4pp），支持计划队列等待是过度自信的重要来源，但并未完全消除概率误差。",
+    "size_inches": [
+      6.3,
+      3.9
+    ],
+    "width_mm": 160.0,
+    "sources": [
+      "diagnostics/calibration_queue_check/research_2_queue_check.csv",
+      "run_calibration_queue_check.py"
+    ],
+    "layout_issues": [],
+    "files": {
+      "png": "figures/supp4_2_队列等待与过度自信.png",
+      "pdf": "figures/supp4_2_队列等待与过度自信.pdf",
+      "svg": "figures/supp4_2_队列等待与过度自信.svg"
+    },
+    "data_file": "data/supp4_2_队列等待与过度自信_data.csv",
+    "grayscale_file": "audit/grayscale/supp4_2_队列等待与过度自信_grayscale.png",
+    "body_notes": [
+      "训练块事后诊断；规则调度器关闭准入；柱高为聚合结果，不构造误差棒；纵轴从零开始。\n左：箱内平均预测概率 − 实际可行比例；右：全放置 Brier 分数。各臂放置集合不完全相同。"
+    ],
+    "axes": [
+      {
+        "panel": "a",
+        "title": "预测概率 ≥ 0.99 的放置",
+        "x_label": "实验设置",
+        "y_label": "高置信度分箱校准偏差（pp）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -0.6,
+          3.6
+        ],
+        "y_limits": [
+          0.0,
+          25.0
+        ],
+        "x_tick_labels": [
+          "R5-2",
+          "R5-3",
+          "R10",
+          "R20"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-5}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{5}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{15}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{25}$",
+          "$\\mathdefault{30}$"
+        ]
+      },
+      {
+        "panel": "b",
+        "title": "所有放置的概率误差",
+        "x_label": "实验设置",
+        "y_label": "Brier 分数",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -0.6,
+          3.6
+        ],
+        "y_limits": [
+          0.0,
+          0.25
+        ],
+        "x_tick_labels": [
+          "R5-2",
+          "R5-3",
+          "R10",
+          "R20"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-0.05}$",
+          "$\\mathdefault{0.00}$",
+          "$\\mathdefault{0.05}$",
+          "$\\mathdefault{0.10}$",
+          "$\\mathdefault{0.15}$",
+          "$\\mathdefault{0.20}$",
+          "$\\mathdefault{0.25}$",
+          "$\\mathdefault{0.30}$"
+        ]
+      }
+    ]
+  }
+]

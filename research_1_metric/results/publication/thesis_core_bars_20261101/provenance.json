@@ -1,0 +1,45 @@
+{
+  "operation": "replot only: original three figures, approved bar/line forms",
+  "sources": {
+    "indicator": {
+      "path": "/Users/sienna/research/research_1_metric/results/publication/claims/research_1_claim_indicator.csv",
+      "sha256": "79cd42ad8440e78d9fc1471939b179f043d3e1a1e83304bec32b983a427ea202"
+    },
+    "construct": {
+      "path": "/Users/sienna/research/research_1_metric/results/publication/claims/research_1_claim_construct.csv",
+      "sha256": "d3c4907de6b4ce9e4574e94cad0a03769c7f4a6098d5934f798cee78abdf5ee9"
+    },
+    "visibility": {
+      "path": "/Users/sienna/research/research_1_metric/results/publication/claims/research_1_claim_visibility.csv",
+      "sha256": "b0c11d957f27e9dc49f5f4bf4ec253980c73add0556dc9e3b675501fb0f1e3a1"
+    },
+    "dynamic": {
+      "path": "/Users/sienna/research/research_1_metric/results/publication/claim3_dynamic_v2/summary.csv",
+      "sha256": "19c5870b38e50a5e3773b43736f954a28df4134bff9a43aee9739f2541bc6374"
+    }
+  },
+  "skill": "/Users/sienna/.codex/skills/scipilot-figure-skill/SKILL.md",
+  "sizes_mm": {
+    "fig1": [
+      170,
+      83
+    ],
+    "fig2": [
+      170,
+      73
+    ],
+    "fig3": [
+      170,
+      210
+    ]
+  },
+  "dpi": 600,
+  "bootstrap": {
+    "unit": "trial",
+    "resamples": 10000,
+    "seed": 20261101
+  },
+  "styles": "mean bars + 95% CI + all trial points; original fig1b/c and fig2 line plots",
+  "display": "logarithmic bars begin at 1, not zero; busy fraction starts at zero; no data winsorization",
+  "label_revision": "short labels: definitions and logarithmic scale kept in captions"
+}

@@ -1,0 +1,84 @@
+{
+  "status": "complete",
+  "trials": 30,
+  "nodes": 300,
+  "tasks": 600,
+  "validation_tasks": 600,
+  "bootstrap_reps": 20,
+  "seed_base": 361000,
+  "output": "/Users/sienna/research/research_1_metric/results/publication/claim3_factorial_v2",
+  "DIMS": {
+    "C": [
+      "c_cpu",
+      "c_gpu",
+      "c_npu"
+    ],
+    "N": [
+      "b_av",
+      "q_net"
+    ],
+    "S": [
+      "q_io",
+      "m_av",
+      "q_mem",
+      "d_av"
+    ]
+  },
+  "methods": [
+    "entropy",
+    "critic",
+    "game_raw",
+    "mean_combine",
+    "equal",
+    "game_robust",
+    "mean_risk",
+    "val_single"
+  ],
+  "regimes": {
+    "low_low": {
+      "heterogeneity": 0.6,
+      "redundancy": 0.0
+    },
+    "high_low": {
+      "heterogeneity": 1.4,
+      "redundancy": 0.0
+    },
+    "low_high": {
+      "heterogeneity": 0.6,
+      "redundancy": 0.9
+    },
+    "high_high": {
+      "heterogeneity": 1.4,
+      "redundancy": 0.9
+    }
+  },
+  "suites": [
+    "cpu",
+    "gpu",
+    "npu",
+    "network",
+    "storage",
+    "mixed"
+  ],
+  "task_design": "six suites equally represented, same task objects and shocks across factorial cells; network/storage positive fields lognormal sigma=.4",
+  "factors": "heterogeneity .6/1.4 x latent-pair redundancy 0/.9; same archetypes/masks/RNG draws; report empirical correlations, not guaranteed global independence",
+  "raw_primary": "score_only macro mean regret: original game vs entropy, critic, mean_combine, equal",
+  "robust_primary": "score_only worst-cell CVaR90: robust vs all baseline and equal-feedback methods",
+  "statistics": "paired trial bootstrap and Wilcoxon; Holm correction over all metrics/targets/baselines within each rule; no equivalence from nonsignificance",
+  "tails": "600 tasks/cell, 60 tail observations for CVaR90; P99 exploratory; macro quantiles mean within-cell quantiles, not pooled quantiles",
+  "geometry": "original raw coefficients, projection, condition number, cosine, selection agreement; interior alpha not a success criterion",
+  "audit": "top five regrets/suite/method/rule/cell, physical times and capacity/compatibility; no removal from primary results",
+  "feedback": "raw game unsupervised; robust and mean-risk and base-selector have identical full synthetic validation feedback",
+  "selector": "v1 strict minimax CVaR90 selector unchanged; no test tuning",
+  "stability": "node-block bootstrap conditional on fixed validation selections",
+  "limitation": "same hardware pool and synthetic time model; no real hardware or novel workload external validation",
+  "source_sha256": {
+    "run_research_1_claim3_factorial.py": "03c6785cf62814c152ed6dbd24e7150ce32e0eadf29e8982e0d6167418909e7c",
+    "run_research_1_claim3_game.py": "d405d7b197938dfc544f99ef39cfdde2d83e68aed09fe5a8d3b52074995eebfb",
+    "run_research_1_revised.py": "1b171b643fb249982d0dd48c8328d6598c9eb416f3d70e7d337f1a2f68b1a607",
+    "run_research_1.py": "ac5a5fe7f180a1d25bcdd1b6db69483f68d017c62d61b47abc91e72453089606",
+    "core.py": "349776276d0301d18ae814e289f8a4b11efdbe2031a83ec18b3c6e9052f9749b",
+    "scenario.py": "c8d50c835e34df9de921c0aa6687f19c4994f35fd704c168e3634cbe69e36fe6",
+    "stats.py": "854501427e871f7b96faa55f2a2a00a4f7c05e586b74575904b5b7b4d212de68"
+  }
+}

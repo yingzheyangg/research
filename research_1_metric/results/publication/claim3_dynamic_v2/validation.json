@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "closed_task_records": 1008000,
+  "replay_records": 7560,
+  "checks": [
+    "source hashes",
+    "pilot closest achieved target",
+    "shared arrivals and keyed stage noise",
+    "FCFS nonoverlap",
+    "response/time decomposition",
+    "independent CVaR recomputation",
+    "busy/queue time integral reconstruction",
+    "observable residual positivity",
+    "same-state same-node outcome equality",
+    "trial statistics and Holm"
+  ]
+}

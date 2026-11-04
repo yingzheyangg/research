@@ -1,0 +1,16 @@
+{
+  "purpose": "probe decomposition; no training",
+  "regime": "n5_gap3",
+  "windows": [
+    300,
+    500
+  ],
+  "model_seeds": [
+    101,
+    198,
+    295
+  ],
+  "matched_probe_count": 7,
+  "block": "validation",
+  "test_block": "not used"
+}

@@ -1,0 +1,82 @@
+{
+  "status": "complete",
+  "trials": 30,
+  "nodes": 300,
+  "tasks": 600,
+  "pilot_tasks": 600,
+  "probes": 18,
+  "seed_base": 601000,
+  "output": "/Users/sienna/research/research_1_metric/results/publication/claim3_dynamic_v2",
+  "methods": [
+    "entropy",
+    "critic",
+    "game_raw",
+    "mean_combine",
+    "equal",
+    "eft",
+    "least_backlog"
+  ],
+  "dims": {
+    "C": [
+      "c_cpu",
+      "c_gpu",
+      "c_npu"
+    ],
+    "N": [
+      "b_av",
+      "q_net"
+    ],
+    "S": [
+      "q_io",
+      "m_av",
+      "q_mem",
+      "d_av"
+    ]
+  },
+  "modes": {
+    "queue": [
+      false,
+      0.0
+    ],
+    "queue_noise": [
+      false,
+      0.15
+    ],
+    "queue_compete": [
+      true,
+      0.0
+    ],
+    "queue_compete_noise": [
+      true,
+      0.15
+    ]
+  },
+  "pilot_targets": [
+    0.3,
+    0.6
+  ],
+  "primary": "closed-loop burst target .6, queue_compete_noise, raw game mean static-reference response ratio",
+  "isolation": "18 equally spaced arrival checkpoints per equal-weight and EFT reference trace, full mechanism target .6; independent copies, no future arrivals, same exogenous task/node noise",
+  "pilot": "independent pilot tasks/snapshot/noise; fixed EFT policy; busy fraction over arrival window, endpoints + 8 log bisection; report achieved not label test utilization",
+  "residual": "conditional lognormal residual from observable stage consumed-service counter and known stage mean/sigma; initial background exponential memoryless residual; hidden remaining/noise never read by selectors",
+  "baselines": "EFT=estimated backlog+own service; least-backlog ties by estimated own time then node index; common full physical nominal estimator from existing model",
+  "observation": "frozen nine-resource snapshot/weights; observable execution phase, service counter and current network sharing rates; no changing background telemetry",
+  "noise": "independent network and local task/node-keyed normals shared by all methods; mean-one lognormal sigma=0/.15; statistical noise family known to estimator, realized samples hidden",
+  "initial": "common exponential residual occupancy with mean .5 median pilot best service; no arbitrary per-method queues",
+  "regime": "finite burst, no steady-state claim; arrivals and drain distinguished",
+  "inference": "paired trial CIs/Wilcoxon; Holm within layer/target/mode/reference over all metrics/baselines; checkpoints not independent replications",
+  "limits": "single local slot, rack bandwidth competition, synthetic duration formula; physical estimate shares nominal model so EFT is a strong informed baseline, not measured production predictor",
+  "source_sha256": {
+    "run_research_1_dynamic_v2.py": "70798f2d2fc0712d97830cfa41f5beb70791ebda964268d11046f230a8c6878e",
+    "dynamic_node_selection_v2.py": "9d6cfe91df4b4496f53a8094bcd46132ebabff02bd6bc2a01b64cc966242c3e9",
+    "dynamic_node_selection.py": "e9d8d381308e429542d3630fea7d056024c5108c6ebcdb856ac2fd9e51a4a6ce",
+    "run_research_1_dynamic.py": "8d69a37b519c6460b1c1a289fd1209b1f6c2865725c9e72ba1b5371f82ad1f6c",
+    "run_research_1_claim3_factorial.py": "03c6785cf62814c152ed6dbd24e7150ce32e0eadf29e8982e0d6167418909e7c",
+    "run_research_1_claim3_game.py": "d405d7b197938dfc544f99ef39cfdde2d83e68aed09fe5a8d3b52074995eebfb",
+    "run_research_1_revised.py": "1b171b643fb249982d0dd48c8328d6598c9eb416f3d70e7d337f1a2f68b1a607",
+    "run_research_1.py": "ac5a5fe7f180a1d25bcdd1b6db69483f68d017c62d61b47abc91e72453089606",
+    "scenario.py": "c8d50c835e34df9de921c0aa6687f19c4994f35fd704c168e3634cbe69e36fe6",
+    "core.py": "349776276d0301d18ae814e289f8a4b11efdbe2031a83ec18b3c6e9052f9749b",
+    "stats.py": "854501427e871f7b96faa55f2a2a00a4f7c05e586b74575904b5b7b4d212de68"
+  }
+}

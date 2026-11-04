@@ -1,0 +1,36 @@
+{
+  "purpose": "one-shot confirmation of the decoupled controller; written before any episode is run",
+  "block": "test",
+  "regimes": [
+    "az_n20"
+  ],
+  "windows": {
+    "az_n20": [
+      0,
+      98
+    ]
+  },
+  "controller": "trained GRU scheduler + stalest-node probe rule (post-hoc construction from train-block diagnostics)",
+  "models": {
+    "az_n20": "stage2_n20s"
+  },
+  "model_seeds": [
+    101,
+    198,
+    295
+  ],
+  "supplementary": null,
+  "claims": {
+    "P1": "decoupled minus matched baseline on-time rate: 95% interval above 0",
+    "P2": "decoupled minus GRU with learned probe head on-time rate: 95% interval above 0",
+    "tests": 8,
+    "bonferroni": "reported alongside the 95% interval"
+  },
+  "reported": [
+    "violation rates",
+    "decoupled minus GRU with random probes",
+    "risk-matched and best-epsilon comparison with the stalest-probe heuristic over the epsilon grid"
+  ],
+  "caveats": "test-block rows were already used by the 5-node confirmation in other windows/regimes; 3 trained models per regime; windows per regime differ",
+  "bootstrap": "2000 draws over windows, models averaged per window, seed 20261023"
+}

@@ -1,0 +1,222 @@
+[
+  {
+    "name": "fig4_1_信息缺口与探测价值",
+    "exact_size_inches": [
+      6.3,
+      3.7
+    ],
+    "png_px": [
+      3780,
+      2220
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ],
+    "embedded_fonts": [
+      "/FAQOGL+STSongti-SC-Regular",
+      "/CDMORN+TimesNewRomanPSMT"
+    ],
+    "passed": true
+  },
+  {
+    "name": "fig4_2_联合调度器主结果",
+    "exact_size_inches": [
+      6.3,
+      3.9
+    ],
+    "png_px": [
+      3780,
+      2340
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ],
+    "embedded_fonts": [
+      "/HEXTZT+STSongti-SC-Regular",
+      "/FINEGI+TimesNewRomanPSMT"
+    ],
+    "passed": true
+  },
+  {
+    "name": "fig4_3_ε前沿与控制器",
+    "exact_size_inches": [
+      6.3,
+      5.4
+    ],
+    "png_px": [
+      3780,
+      3240
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ],
+    "embedded_fonts": [
+      "/HKZSTT+STSongti-SC-Regular",
+      "/GOSLUO+TimesNewRomanPSMT"
+    ],
+    "passed": true
+  },
+  {
+    "name": "fig4_4_探测规则分解",
+    "exact_size_inches": [
+      6.3,
+      3.6
+    ],
+    "png_px": [
+      3780,
+      2160
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ],
+    "embedded_fonts": [
+      "/FJIAIT+STSongti-SC-Regular",
+      "/FJWURU+TimesNewRomanPSMT"
+    ],
+    "passed": true
+  },
+  {
+    "name": "fig4_5_准入方式的违约率与拒绝率",
+    "exact_size_inches": [
+      6.3,
+      5.4
+    ],
+    "png_px": [
+      3780,
+      3240
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ],
+    "embedded_fonts": [
+      "/CAEQER+STSongti-SC-Regular",
+      "/MHHYIG+TimesNewRomanPSMT"
+    ],
+    "passed": true
+  },
+  {
+    "name": "fig4_6_信念可靠性",
+    "exact_size_inches": [
+      6.3,
+      5.5
+    ],
+    "png_px": [
+      3780,
+      3300
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ],
+    "embedded_fonts": [
+      "/EARGQF+STSongti-SC-Regular",
+      "/HEKIKZ+TimesNewRomanPSMT"
+    ],
+    "passed": true
+  },
+  {
+    "name": "fig4_7_探测对象余量",
+    "exact_size_inches": [
+      6.3,
+      3.6
+    ],
+    "png_px": [
+      3780,
+      2160
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ],
+    "embedded_fonts": [
+      "/FOZNCT+STSongti-SC-Regular",
+      "/DEIAUV+TimesNewRomanPSMT"
+    ],
+    "passed": true
+  },
+  {
+    "name": "fig4_8_跨规模与跨trace",
+    "exact_size_inches": [
+      6.3,
+      3.9
+    ],
+    "png_px": [
+      3780,
+      2340
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ],
+    "embedded_fonts": [
+      "/DVHGJZ+STSongti-SC-Regular",
+      "/GDWUMA+TimesNewRomanPSMT"
+    ],
+    "passed": true
+  },
+  {
+    "name": "fig4_9_训练损失变化",
+    "exact_size_inches": [
+      6.3,
+      7.2
+    ],
+    "png_px": [
+      3780,
+      4320
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ],
+    "embedded_fonts": [
+      "/BOEVGD+STSongti-SC-Regular",
+      "/GAWSUW+TimesNewRomanPSMT"
+    ],
+    "passed": true
+  },
+  {
+    "name": "supp4_1_校准后匹配拒绝率比较",
+    "exact_size_inches": [
+      6.3,
+      5.4
+    ],
+    "png_px": [
+      3780,
+      3240
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ],
+    "embedded_fonts": [
+      "/GFQABC+STSongti-SC-Regular",
+      "/BNYZAG+TimesNewRomanPSMT"
+    ],
+    "passed": true
+  },
+  {
+    "name": "supp4_2_队列等待与过度自信",
+    "exact_size_inches": [
+      6.3,
+      3.9
+    ],
+    "png_px": [
+      3780,
+      2340
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ],
+    "embedded_fonts": [
+      "/CIROTW+STSongti-SC-Regular",
+      "/GEYWQA+TimesNewRomanPSMT"
+    ],
+    "passed": true
+  }
+]

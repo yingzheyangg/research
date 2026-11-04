@@ -1,0 +1,17 @@
+{
+  "markdown_links_checked": 156,
+  "broken_links": 0,
+  "manifest_file_paths_checked": 55,
+  "formal_figures": 11,
+  "formal_format_files": 33,
+  "data_tables": 11,
+  "root_files": [
+    "README.md",
+    "manifest.json",
+    "独立结果图索引.md"
+  ],
+  "formal_and_grayscale_pngs_identical_to_preorganization": 22,
+  "historical_audit_files_preserved": 45,
+  "raw_source_files_unchanged": 893,
+  "reference_data_check": "All 11 persistent hashes required, no /tmp fallback"
+}

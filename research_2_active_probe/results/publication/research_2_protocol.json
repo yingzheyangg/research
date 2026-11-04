@@ -1,0 +1,240 @@
+{
+  "protocol_revision": "proposition-aligned-repair-2026-10-19",
+  "planned_methods": [
+    "Oracle",
+    "Congestion-greedy",
+    "Bayes+VOI",
+    "FF-PPO",
+    "GRU-PPO",
+    "Proposed",
+    "Fixed-VOI-probe",
+    "No-probe",
+    "Random-probe",
+    "Random-probe-K4",
+    "Fixed-VOI-probe-K4",
+    "Learned-probe-K4",
+    "No-chance",
+    "Point-estimate",
+    "Symmetric-match",
+    "Shuffled-confidence"
+  ],
+  "propositions": {
+    "P1_opportunity_admission": {
+      "question": "Does belief-distribution chance admission reduce misadmission and tail risk versus point-estimate and no admission?",
+      "primary_contrast": "Proposed vs Point-estimate vs No-chance",
+      "primary_metrics": [
+        "misadmission_rate",
+        "violation_rate",
+        "CVaR_task",
+        "reject_rate",
+        "censor_rate"
+      ]
+    },
+    "P2_active_probing": {
+      "question": "Does probing have positive net value, and does selecting the probe target matter under a fixed budget?",
+      "primary_contrast": "No-probe vs Random-probe-K4 vs Fixed-VOI-probe-K4 vs Learned-probe-K4",
+      "primary_metrics": [
+        "J0",
+        "slowdown",
+        "belief_mae",
+        "probes",
+        "probe_latency",
+        "probe_failure_rate",
+        "violation_rate"
+      ]
+    },
+    "P3_risk_sensitive_joint_control": {
+      "question": "Does the CVaR-constrained recurrent controller improve the cost-risk frontier while meeting the frozen risk limit?",
+      "primary_contrast": "GRU-PPO vs Proposed",
+      "primary_metrics": [
+        "J0",
+        "slowdown",
+        "V_ep",
+        "CVaR_task",
+        "violation_rate",
+        "reject_rate",
+        "censor_rate"
+      ]
+    }
+  },
+  "config": {
+    "nodes": 10,
+    "horizon": 32,
+    "delta": 60.0,
+    "visibility": 0.45,
+    "mask_persistence": 0.82,
+    "load_persistence": 0.86,
+    "load_level": 0.35,
+    "probe_budget": 12,
+    "probe_success": 0.86,
+    "probe_delays": [
+      0.55,
+      0.3,
+      0.15
+    ],
+    "base_noise": 0.1,
+    "probe_noise": 0.025,
+    "belief_samples": 32,
+    "chance_epsilon": 0.02,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "cvar_alpha": 0.8,
+    "cvar_limit": 16.516726142713555,
+    "max_age": 12,
+    "workload": "alibaba-trace",
+    "trace_block_start": 25404,
+    "trace_block_end": 31756,
+    "trace_block_name": "test",
+    "trace_window_stride": 32
+  },
+  "trace_blocks": {
+    "train": {
+      "start": 0,
+      "end": 19053
+    },
+    "validation": {
+      "start": 19053,
+      "end": 25404
+    },
+    "test": {
+      "start": 25404,
+      "end": 31756
+    }
+  },
+  "training": {
+    "trace_block": "train",
+    "start": 0,
+    "end": 19053
+  },
+  "validation": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "unconstrained_gru_cvar_by_model": [
+      23.248391082185073,
+      10.23597406321942,
+      23.248391082185073,
+      23.248391082185073,
+      23.248391082185073
+    ],
+    "no_probe_cvar": 20.645907678391943,
+    "frozen_limit": 16.516726142713555,
+    "rule": "80% of validation unconstrained GRU-PPO CVaR"
+  },
+  "risk_activation": {
+    "101": {
+      "fraction_updates_lambda_positive": 0.9693251533742331,
+      "max_lambda_R": 1.0
+    },
+    "198": {
+      "fraction_updates_lambda_positive": 0.983640081799591,
+      "max_lambda_R": 1.0
+    },
+    "295": {
+      "fraction_updates_lambda_positive": 0.9815950920245399,
+      "max_lambda_R": 1.0
+    },
+    "392": {
+      "fraction_updates_lambda_positive": 0.983640081799591,
+      "max_lambda_R": 1.0
+    },
+    "489": {
+      "fraction_updates_lambda_positive": 0.983640081799591,
+      "max_lambda_R": 1.0
+    }
+  },
+  "model_seeds": [
+    101,
+    198,
+    295,
+    392,
+    489
+  ],
+  "checkpoint_validation_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "max_validation_reject_rate": 0.2,
+  "test_workload_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "sensitivity_workload_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "args": {
+    "model_seeds": 5,
+    "eval_windows": 20,
+    "sensitivity_windows": 8,
+    "total_env_steps": 1000000,
+    "updates": null,
+    "rollout_envs": 64,
+    "ppo_epochs": 4,
+    "minibatch_episodes": 16,
+    "validate_every": 25,
+    "validation_windows": 16,
+    "max_validation_reject_rate": 0.2,
+    "horizon": 32,
+    "chance_epsilon": 0.02,
+    "device": "cpu",
+    "resume_existing": false,
+    "risk_scale": 10.0,
+    "risk_target_cap": null,
+    "risk_replay_weight": 0.75,
+    "output": "research_2_active_probe/results/publication"
+  }
+}

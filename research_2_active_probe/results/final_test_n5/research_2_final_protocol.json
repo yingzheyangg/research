@@ -1,0 +1,32 @@
+{
+  "purpose": "one-shot confirmation; written before any episode is run",
+  "block": "test",
+  "windows": [
+    0,
+    300
+  ],
+  "settings": {
+    "gap2": 2,
+    "gap3": 3
+  },
+  "nodes": 5,
+  "visibility": 0.2,
+  "chance_epsilon": 0.1,
+  "model_seeds": [
+    101,
+    198,
+    295
+  ],
+  "models": "stage2_n5g{2,3}_nofree/vis0.2/gru_annealB_seed*, free_probe_targets off",
+  "claims": {
+    "P1": "GRU minus matched baseline on-time rate: 95% interval above 0",
+    "P2": "GRU minus GRU+fastest-node on-time rate: lower bound above -0.01",
+    "reported": [
+      "vs probe-ahead",
+      "vs k2+ahead",
+      "vs no-probe GRU",
+      "violation vs matched baseline"
+    ]
+  },
+  "bootstrap": "2000 draws over windows, models averaged per window, seed 20261023"
+}

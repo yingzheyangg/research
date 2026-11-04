@@ -1,0 +1,31 @@
+{
+  "purpose": "tuned heuristic baselines; no training",
+  "regime": "n20_scaled",
+  "epsilons": [
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "tune_windows": [
+    0,
+    200
+  ],
+  "eval_windows": [
+    40,
+    99
+  ],
+  "config_overrides": {
+    "nodes": 20,
+    "arrival_gap": 2,
+    "arrival_rate": 4,
+    "decisions_per_step": 4,
+    "probe_budget": 48
+  },
+  "selection": "epsilon maximising on-time rate on the tune (train-block) windows; '|best_on_eval' picks it on the evaluation windows (optimistic bound)",
+  "matched_probe_count": null,
+  "gru_models": "stage2_n20s",
+  "test_block": "not used"
+}

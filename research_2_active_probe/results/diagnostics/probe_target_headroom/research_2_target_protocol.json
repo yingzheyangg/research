@@ -1,0 +1,17 @@
+{
+  "purpose": "probe-target headroom; no training",
+  "settings": [
+    "10x1",
+    "5x2"
+  ],
+  "budgets": [
+    4,
+    12
+  ],
+  "windows": [
+    0,
+    200
+  ],
+  "block": "train",
+  "test_block": "not used"
+}

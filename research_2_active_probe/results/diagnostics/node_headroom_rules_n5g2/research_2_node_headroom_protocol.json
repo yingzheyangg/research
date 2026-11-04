@@ -1,0 +1,74 @@
+{
+  "purpose": "node-selection headroom diagnostic; no training",
+  "mode": "heuristics",
+  "visibility": 0.2,
+  "chance_epsilon": 0.1,
+  "block": "validation",
+  "windows": [
+    300,
+    396
+  ],
+  "arrivals": [
+    "gap2_burst1"
+  ],
+  "arms": [
+    "H-fastest",
+    "H-fastest+random-probe",
+    "H-fastest+reveal-state",
+    "H-probe-ahead",
+    "H-probe-then-place-k1",
+    "H-probe-then-place-k2",
+    "H-probe-then-place-k2+ahead"
+  ],
+  "references": [
+    "H-fastest+random-probe",
+    "H-fastest"
+  ],
+  "checkpoints": null,
+  "probe_then_place": {
+    "slack_steps": 4,
+    "max_wait": 4,
+    "waits only if no other task is queued": true
+  },
+  "config": {
+    "nodes": 5,
+    "horizon": 32,
+    "delta": 60.0,
+    "visibility": 0.2,
+    "mask_persistence": 0.82,
+    "load_persistence": 0.86,
+    "load_level": 0.35,
+    "probe_budget": 12,
+    "probe_quota": null,
+    "exact_probe_quota": false,
+    "probe_success": 0.86,
+    "probe_delays": [
+      0.55,
+      0.3,
+      0.15
+    ],
+    "base_noise": 0.1,
+    "probe_noise": 0.025,
+    "belief_samples": 32,
+    "chance_epsilon": 0.1,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "cvar_alpha": 0.8,
+    "cvar_limit": 1.0,
+    "max_age": 12,
+    "workload": "alibaba-trace",
+    "trace_block_start": 19053,
+    "trace_block_end": 25404,
+    "trace_block_name": "validation",
+    "trace_window_stride": 32,
+    "local_mode": "queued-observed",
+    "local_slowdown": 1.75,
+    "node_finish_features": true,
+    "ranked_observation": true,
+    "pointer_schedule_head": true,
+    "arrival_gap": 1,
+    "burst_size": 1,
+    "free_probe_targets": false
+  },
+  "test_block": "not used"
+}

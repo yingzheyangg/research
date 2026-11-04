@@ -1,0 +1,55 @@
+{
+  "purpose": "chance admission with calibrated belief spread versus point admission at matched rejection; no training; post hoc (made after seeing the overconfidence in admission_current)",
+  "regime": "n5_gap2",
+  "chosen_scale": 2.0,
+  "scales": [
+    1.0,
+    1.25,
+    1.5,
+    2.0,
+    3.0,
+    4.0,
+    6.0
+  ],
+  "fit": {
+    "windows": [
+      0,
+      100
+    ],
+    "block": "train",
+    "controller": "rule",
+    "admission": "none",
+    "criterion": "Brier score of predicted feasibility"
+  },
+  "eval_windows": [
+    300,
+    396
+  ],
+  "epsilons": [
+    0.5,
+    0.3,
+    0.2,
+    0.1,
+    0.05,
+    0.02
+  ],
+  "matched_rejection_ranges": {
+    "rule_vs_point": [
+      0.08072916666666667,
+      0.298828125
+    ],
+    "rule_vs_raw_chance": [
+      0.08072916666666667,
+      0.26171875
+    ],
+    "gru_vs_point": [
+      0.08116319444444443,
+      0.31510416666666674
+    ],
+    "gru_vs_raw_chance": [
+      0.08116319444444443,
+      0.27973090277777773
+    ]
+  },
+  "test_block": "not used"
+}

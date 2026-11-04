@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "figures": [
+    {
+      "stem": "fig3a_shared_state",
+      "size_mm": [
+        170,
+        85
+      ],
+      "dpi": 600,
+      "embedded_fonts": true,
+      "layout": "PASS"
+    },
+    {
+      "stem": "fig3b_closed_loop",
+      "size_mm": [
+        170,
+        85
+      ],
+      "dpi": 600,
+      "embedded_fonts": true,
+      "layout": "PASS"
+    },
+    {
+      "stem": "fig3c_node_busy",
+      "size_mm": [
+        170,
+        85
+      ],
+      "dpi": 600,
+      "embedded_fonts": true,
+      "layout": "PASS"
+    }
+  ],
+  "identical_parent_means_CIs_and_counts": true
+}

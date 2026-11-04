@@ -1,0 +1,38 @@
+{
+  "purpose": "one-shot confirmation of the decoupled controller; written before any episode is run",
+  "block": "test",
+  "regimes": [
+    "n5_gap2"
+  ],
+  "windows": {
+    "n5_gap2": [
+      300,
+      396
+    ]
+  },
+  "controller": "trained GRU scheduler + stalest-node probe rule (post-hoc construction from train-block diagnostics)",
+  "models": {
+    "n5_gap2": "stage2_n5g2_nofree"
+  },
+  "model_seeds": [
+    392,
+    489
+  ],
+  "supplementary": {
+    "reuses": "research_2_active_probe/results/final_test_decoupled/n5_gap2",
+    "note": "post-hoc extension of the number of seeds after the registered 3-seed result was seen; the registered result remains the earlier one"
+  },
+  "claims": {
+    "P1": "decoupled minus matched baseline on-time rate: 95% interval above 0",
+    "P2": "decoupled minus GRU with learned probe head on-time rate: 95% interval above 0",
+    "tests": 8,
+    "bonferroni": "reported alongside the 95% interval"
+  },
+  "reported": [
+    "violation rates",
+    "decoupled minus GRU with random probes",
+    "risk-matched and best-epsilon comparison with the stalest-probe heuristic over the epsilon grid"
+  ],
+  "caveats": "test-block rows were already used by the 5-node confirmation in other windows/regimes; 3 trained models per regime; windows per regime differ",
+  "bootstrap": "2000 draws over windows, models averaged per window, seed 20261023"
+}

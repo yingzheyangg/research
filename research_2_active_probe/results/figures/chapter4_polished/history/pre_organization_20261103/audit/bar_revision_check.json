@@ -1,0 +1,18 @@
+{
+  "changed_to_bars": [
+    "fig4_1",
+    "fig4_2",
+    "supp4_2"
+  ],
+  "all_10_plot_data_tables_unchanged": true,
+  "bar_axes_start_at_zero": true,
+  "color_and_grayscale_previews_visually_reviewed": [
+    "fig4_1",
+    "fig4_2",
+    "supp4_2"
+  ],
+  "no_combined_outputs": true,
+  "previous_combined_outputs_moved_to": "~/.Trash/research2_combined_figures_20261101",
+  "output_pdf_count": 10,
+  "check_figure_strict_exit_code": 0
+}

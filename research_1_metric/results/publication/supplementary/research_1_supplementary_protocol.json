@@ -1,0 +1,34 @@
+{
+  "experiment": "all",
+  "trials": 30,
+  "nodes": 300,
+  "tasks_per_suite": 80,
+  "rules": [
+    "score_only",
+    "utility",
+    "match_only"
+  ],
+  "suites": [
+    "cpu",
+    "gpu",
+    "npu",
+    "network",
+    "storage",
+    "mixed"
+  ],
+  "status": "complete",
+  "evidence": "synthetic mechanism validation",
+  "statistical_unit": "trial (aggregate tasks and suites within trial)",
+  "multiple_comparison_family": "all reported paired tests per experiment",
+  "separation": "fixed full nine-indicator matching and hard candidates",
+  "dimension_calibration": "score-only NDCG on disjoint training tasks",
+  "individual_ablation": "drop score indicator; renormalize frozen game weights",
+  "capacity_gate": "full indicators retained; capacity necessity is not tested",
+  "source_sha256": {
+    "run_research_1_supplementary.py": "e14fbaa17e6182c26a1822c0613d6183c34864279ddcb330fbef5f4b3d51d383",
+    "core.py": "349776276d0301d18ae814e289f8a4b11efdbe2031a83ec18b3c6e9052f9749b",
+    "scenario.py": "c4f22f0bd42532d878bbf2a4e0bd18fff60cc11e067fcaa23d5b5436a1030eae",
+    "run_research_1_revised.py": "1b171b643fb249982d0dd48c8328d6598c9eb416f3d70e7d337f1a2f68b1a607",
+    "run_research_1_scientific.py": "1aac808b005f17e888359e0fc215343f267cd8923716ed8ea06c59b551758661"
+  }
+}

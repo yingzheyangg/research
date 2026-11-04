@@ -1,0 +1,147 @@
+{
+  "metrics_revision": "true-completion-2026-10-22",
+  "source_run": "/Users/sienna/research/research_2_active_probe/results/publication_p3_v4_exact_k",
+  "source_protocol_revision": "p3-ru-tail-v4-2026-10-20",
+  "training": "none; source checkpoints re-evaluated",
+  "metric_definitions": {
+    "J0_service": "J0 minus the probe charge 0.08 per probe / probe_budget",
+    "ontime_rate_all": "share of all arrivals admitted and finished by the deadline",
+    "violation_rate_true": "late share of admitted tasks using untruncated completion",
+    "slowdown_true": "admitted-task slowdown using untruncated completion",
+    "CVaR_task_true": "task CVaR of untruncated violation; rejected tasks are 0",
+    "CVaR_task_all": "task CVaR with rejected tasks assigned violation 1.0",
+    "V_ep_true": "episode max of untruncated violation (admitted tasks)",
+    "drain_cap": "completions beyond 4x horizon, infeasible executions and never-dispatched tasks are capped at 4x horizon and counted late",
+    "unserved_rate": "admitted but never dispatched before the horizon",
+    "overflow_rate": "dispatched but not complete by the drain cap",
+    "post_horizon_rate": "dispatched and completed after the horizon within the cap"
+  },
+  "frozen_risk_limit": 17.066299984700315,
+  "risk_frontier_summary": [
+    {
+      "method": "GRU-PPO",
+      "risk_reduction": 0.8,
+      "risk_limit": 17.066299984700315,
+      "model_seeds": 5,
+      "feasible_seeds": 3,
+      "feasible_fraction": 0.6,
+      "at_least_80pct_empirically_feasible": 0,
+      "mean_J0": 0.8738966666666667,
+      "mean_slowdown": 8.28151076772629,
+      "mean_CVaR": 17.016320478950313,
+      "worst_seed_CVaR": 22.102920102092284,
+      "mean_reject_rate": 0.1025,
+      "mean_censor_rate": 0.157375
+    },
+    {
+      "method": "GRU-CVaR",
+      "risk_reduction": 0.8,
+      "risk_limit": 17.066299984700315,
+      "model_seeds": 5,
+      "feasible_seeds": 2,
+      "feasible_fraction": 0.4,
+      "at_least_80pct_empirically_feasible": 0,
+      "mean_J0": 0.8716866666666668,
+      "mean_slowdown": 8.374586939512326,
+      "mean_CVaR": 17.828104395856908,
+      "worst_seed_CVaR": 21.512668375544646,
+      "mean_reject_rate": 0.10206249999999999,
+      "mean_censor_rate": 0.15837500000000002
+    },
+    {
+      "method": "GRU-PPO",
+      "risk_reduction": 1.0,
+      "risk_limit": 21.332874980875392,
+      "model_seeds": 5,
+      "feasible_seeds": 4,
+      "feasible_fraction": 0.8,
+      "at_least_80pct_empirically_feasible": 1,
+      "mean_J0": 0.8738966666666667,
+      "mean_slowdown": 8.28151076772629,
+      "mean_CVaR": 17.016320478950313,
+      "worst_seed_CVaR": 22.102920102092284,
+      "mean_reject_rate": 0.1025,
+      "mean_censor_rate": 0.157375
+    },
+    {
+      "method": "GRU-CVaR",
+      "risk_reduction": 1.0,
+      "risk_limit": 21.332874980875392,
+      "model_seeds": 5,
+      "feasible_seeds": 4,
+      "feasible_fraction": 0.8,
+      "at_least_80pct_empirically_feasible": 1,
+      "mean_J0": 0.8751683333333334,
+      "mean_slowdown": 8.185011283984563,
+      "mean_CVaR": 16.472935466170547,
+      "worst_seed_CVaR": 25.56407561270007,
+      "mean_reject_rate": 0.10306249999999999,
+      "mean_censor_rate": 0.15675
+    },
+    {
+      "method": "GRU-PPO",
+      "risk_reduction": 1.2,
+      "risk_limit": 25.59944997705047,
+      "model_seeds": 5,
+      "feasible_seeds": 5,
+      "feasible_fraction": 1.0,
+      "at_least_80pct_empirically_feasible": 1,
+      "mean_J0": 0.8738966666666667,
+      "mean_slowdown": 8.28151076772629,
+      "mean_CVaR": 17.016320478950313,
+      "worst_seed_CVaR": 22.102920102092284,
+      "mean_reject_rate": 0.1025,
+      "mean_censor_rate": 0.157375
+    },
+    {
+      "method": "GRU-CVaR",
+      "risk_reduction": 1.2,
+      "risk_limit": 25.59944997705047,
+      "model_seeds": 5,
+      "feasible_seeds": 5,
+      "feasible_fraction": 1.0,
+      "at_least_80pct_empirically_feasible": 1,
+      "mean_J0": 0.8719266666666666,
+      "mean_slowdown": 8.202234718614877,
+      "mean_CVaR": 15.184686699867262,
+      "worst_seed_CVaR": 16.404670863774193,
+      "mean_reject_rate": 0.10237500000000002,
+      "mean_censor_rate": 0.15825
+    }
+  ],
+  "reproduction_of_legacy_columns": {
+    "episodes": {
+      "rows": 7300,
+      "missing_in_source": 0,
+      "max_abs_diff": {
+        "J0": 0.0,
+        "slowdown": 0.0,
+        "violation_rate": 0.0,
+        "V_ep": 0.0,
+        "CVaR_task": 0.0,
+        "probes": 0.0,
+        "misadmission_rate": 0.0,
+        "censor_rate": 0.0,
+        "reject_rate": 0.0,
+        "belief_mae": 0.0
+      }
+    },
+    "risk_frontier_episodes": {
+      "rows": 3000,
+      "missing_in_source": 0,
+      "max_abs_diff": {
+        "J0": 0.0,
+        "slowdown": 0.0,
+        "violation_rate": 0.0,
+        "V_ep": 0.0,
+        "CVaR_task": 0.0,
+        "probes": 0.0,
+        "misadmission_rate": 0.0,
+        "censor_rate": 0.0,
+        "reject_rate": 0.0,
+        "belief_mae": 0.0
+      }
+    }
+  },
+  "test_status": "Previously inspected trace block; this rerun is diagnostic, not new independent confirmation"
+}

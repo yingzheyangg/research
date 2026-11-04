@@ -1,0 +1,41 @@
+{
+  "claims": [
+    "indicator_construct_and_increment",
+    "unknown_missing_semantics",
+    "downstream_utility"
+  ],
+  "trials": 30,
+  "nodes": 300,
+  "tasks_per_suite": 80,
+  "statistical_unit": "trial; task and suite rows aggregated within trial",
+  "frozen_reference": "engineering bounds, ideal points, and training-fitted weights",
+  "indicator_groups": {
+    "C": [
+      "c_cpu",
+      "c_gpu",
+      "c_npu"
+    ],
+    "N": [
+      "b_av",
+      "q_net"
+    ],
+    "S": [
+      "m_av",
+      "q_mem",
+      "q_io",
+      "d_av"
+    ]
+  },
+  "missing_arms": [
+    "unknown",
+    "zero",
+    "mean"
+  ],
+  "utility_arms": [
+    "proposed",
+    "single-compute",
+    "score-only",
+    "equal"
+  ],
+  "evidence": "synthetic mechanism validation with independent calibration and test tasks"
+}

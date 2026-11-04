@@ -1,0 +1,14 @@
+{
+  "source_directory": "/Users/sienna/research/research_1_metric/results/publication/thesis_core_bars_20261101",
+  "source_sha256": {
+    "fig3a.csv": "d8925d4ca5cae054e1e458c1433c5cbe1da4a2e954ae69567cb4c51d10318ac6",
+    "fig3bc.csv": "c1e84972a388224f3098c5342e6771cfc67a3917b69b47666098f3855d770247"
+  },
+  "parent_estimates_sha256": "399eb7471156670f4a71373e046a381987c06d7ee5d767821f927eb198ce47d0",
+  "operation": "split into independent panels by replotting frozen plot data; same means, CIs and scatter seeds",
+  "size_mm": [
+    170,
+    85
+  ],
+  "dpi": 600
+}

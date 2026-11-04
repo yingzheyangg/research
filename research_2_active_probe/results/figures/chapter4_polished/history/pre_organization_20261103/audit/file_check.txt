@@ -1,0 +1,210 @@
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_1_信息缺口与探测价值.pdf ---
+  category: vector  ext: pdf  size: 41696 B
+  [WARN] PDF 中以下字体可能未嵌入: /CDMORN+TimesNewRomanPSMT, /FAQOGL+STSongti-SC-Regular. 导致他人电脑打开变成替代字体。
+  >>> verdict: WARN
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_2_联合调度器主结果.pdf ---
+  category: vector  ext: pdf  size: 51884 B
+  [WARN] PDF 中以下字体可能未嵌入: /HEXTZT+STSongti-SC-Regular, /FINEGI+TimesNewRomanPSMT. 导致他人电脑打开变成替代字体。
+  >>> verdict: WARN
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_3_ε前沿与控制器.pdf ---
+  category: vector  ext: pdf  size: 35415 B
+  [WARN] PDF 中以下字体可能未嵌入: /GOSLUO+TimesNewRomanPSMT, /HKZSTT+STSongti-SC-Regular. 导致他人电脑打开变成替代字体。
+  >>> verdict: WARN
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_4_探测规则分解.pdf ---
+  category: vector  ext: pdf  size: 30158 B
+  [WARN] PDF 中以下字体可能未嵌入: /FJIAIT+STSongti-SC-Regular, /FJWURU+TimesNewRomanPSMT. 导致他人电脑打开变成替代字体。
+  >>> verdict: WARN
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_5_准入方式的违约率与拒绝率.pdf ---
+  category: vector  ext: pdf  size: 33296 B
+  [WARN] PDF 中以下字体可能未嵌入: /CAEQER+STSongti-SC-Regular, /MHHYIG+TimesNewRomanPSMT. 导致他人电脑打开变成替代字体。
+  >>> verdict: WARN
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_6_信念可靠性.pdf ---
+  category: vector  ext: pdf  size: 30371 B
+  [WARN] PDF 中以下字体可能未嵌入: /HEKIKZ+TimesNewRomanPSMT, /EARGQF+STSongti-SC-Regular. 导致他人电脑打开变成替代字体。
+  >>> verdict: WARN
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_7_探测对象余量.pdf ---
+  category: vector  ext: pdf  size: 31566 B
+  [WARN] PDF 中以下字体可能未嵌入: /DEIAUV+TimesNewRomanPSMT, /FOZNCT+STSongti-SC-Regular. 导致他人电脑打开变成替代字体。
+  >>> verdict: WARN
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_8_跨规模与跨trace.pdf ---
+  category: vector  ext: pdf  size: 33554 B
+  [WARN] PDF 中以下字体可能未嵌入: /DVHGJZ+STSongti-SC-Regular, /GDWUMA+TimesNewRomanPSMT. 导致他人电脑打开变成替代字体。
+  >>> verdict: WARN
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_9_训练损失变化.pdf ---
+  category: vector  ext: pdf  size: 270951 B
+  [WARN] PDF 中以下字体可能未嵌入: /GAWSUW+TimesNewRomanPSMT, /BOEVGD+STSongti-SC-Regular. 导致他人电脑打开变成替代字体。
+  >>> verdict: WARN
+
+--- research_2_active_probe/results/figures/chapter4_polished/supp4_1_校准后匹配拒绝率比较.pdf ---
+  category: vector  ext: pdf  size: 32430 B
+  [WARN] PDF 中以下字体可能未嵌入: /GFQABC+STSongti-SC-Regular, /BNYZAG+TimesNewRomanPSMT. 导致他人电脑打开变成替代字体。
+  >>> verdict: WARN
+
+--- research_2_active_probe/results/figures/chapter4_polished/supp4_2_队列等待与过度自信.pdf ---
+  category: vector  ext: pdf  size: 33246 B
+  [WARN] PDF 中以下字体可能未嵌入: /CIROTW+STSongti-SC-Regular, /GEYWQA+TimesNewRomanPSMT. 导致他人电脑打开变成替代字体。
+  >>> verdict: WARN
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_1_信息缺口与探测价值.png ---
+  category: raster  ext: png  size: 269054 B
+  pixels: 3780x2220  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_1_信息缺口与探测价值_grayscale.png ---
+  category: raster  ext: png  size: 132931 B
+  pixels: 3780x2220  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_2_联合调度器主结果.png ---
+  category: raster  ext: png  size: 346316 B
+  pixels: 3780x2340  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_2_联合调度器主结果_grayscale.png ---
+  category: raster  ext: png  size: 169491 B
+  pixels: 3780x2340  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_3_ε前沿与控制器.png ---
+  category: raster  ext: png  size: 545937 B
+  pixels: 3780x3240  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_3_ε前沿与控制器_grayscale.png ---
+  category: raster  ext: png  size: 255692 B
+  pixels: 3780x3240  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_4_探测规则分解.png ---
+  category: raster  ext: png  size: 236935 B
+  pixels: 3780x2160  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_4_探测规则分解_grayscale.png ---
+  category: raster  ext: png  size: 119414 B
+  pixels: 3780x2160  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_5_准入方式的违约率与拒绝率.png ---
+  category: raster  ext: png  size: 548957 B
+  pixels: 3780x3240  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_5_准入方式的违约率与拒绝率_grayscale.png ---
+  category: raster  ext: png  size: 257356 B
+  pixels: 3780x3240  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_6_信念可靠性.png ---
+  category: raster  ext: png  size: 492048 B
+  pixels: 3780x3300  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_6_信念可靠性_grayscale.png ---
+  category: raster  ext: png  size: 240405 B
+  pixels: 3780x3300  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_7_探测对象余量.png ---
+  category: raster  ext: png  size: 194918 B
+  pixels: 3780x2160  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_7_探测对象余量_grayscale.png ---
+  category: raster  ext: png  size: 94662 B
+  pixels: 3780x2160  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_8_跨规模与跨trace.png ---
+  category: raster  ext: png  size: 240108 B
+  pixels: 3780x2340  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_8_跨规模与跨trace_grayscale.png ---
+  category: raster  ext: png  size: 120424 B
+  pixels: 3780x2340  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_9_训练损失变化.png ---
+  category: raster  ext: png  size: 2038937 B
+  pixels: 3780x4320  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_9_训练损失变化_grayscale.png ---
+  category: raster  ext: png  size: 783777 B
+  pixels: 3780x4320  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/supp4_1_校准后匹配拒绝率比较.png ---
+  category: raster  ext: png  size: 501648 B
+  pixels: 3780x3240  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/supp4_1_校准后匹配拒绝率比较_grayscale.png ---
+  category: raster  ext: png  size: 238236 B
+  pixels: 3780x3240  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/supp4_2_队列等待与过度自信.png ---
+  category: raster  ext: png  size: 293145 B
+  pixels: 3780x2340  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/supp4_2_队列等待与过度自信_grayscale.png ---
+  category: raster  ext: png  size: 150649 B
+  pixels: 3780x2340  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_1_信息缺口与探测价值.svg ---
+  category: vector  ext: svg  size: 92821 B
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_2_联合调度器主结果.svg ---
+  category: vector  ext: svg  size: 117361 B
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_3_ε前沿与控制器.svg ---
+  category: vector  ext: svg  size: 45528 B
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_4_探测规则分解.svg ---
+  category: vector  ext: svg  size: 29434 B
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_5_准入方式的违约率与拒绝率.svg ---
+  category: vector  ext: svg  size: 55048 B
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_6_信念可靠性.svg ---
+  category: vector  ext: svg  size: 61522 B
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_7_探测对象余量.svg ---
+  category: vector  ext: svg  size: 20401 B
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_8_跨规模与跨trace.svg ---
+  category: vector  ext: svg  size: 42788 B
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/fig4_9_训练损失变化.svg ---
+  category: vector  ext: svg  size: 842677 B
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/supp4_1_校准后匹配拒绝率比较.svg ---
+  category: vector  ext: svg  size: 66915 B
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_polished/supp4_2_队列等待与过度自信.svg ---
+  category: vector  ext: svg  size: 26476 B
+  [PASS] 无问题。
+

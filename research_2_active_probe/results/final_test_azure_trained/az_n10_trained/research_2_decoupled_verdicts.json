@@ -1,0 +1,18 @@
+{
+  "az_n10_trained": {
+    "P1": {
+      "delta": 0.06170280612244898,
+      "ci_low": 0.04288770195578231,
+      "ci_high": 0.08115433673469388,
+      "pass": true,
+      "pass_bonferroni": true
+    },
+    "P2": {
+      "delta": 0.0037733843537414995,
+      "ci_low": -0.004943930697278908,
+      "ci_high": 0.012329931972789117,
+      "pass": false,
+      "pass_bonferroni": false
+    }
+  }
+}

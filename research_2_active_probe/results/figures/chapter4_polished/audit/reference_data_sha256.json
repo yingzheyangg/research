@@ -1,0 +1,13 @@
+{
+  "fig4_1_信息缺口与探测价值_data.csv": "ff37c5419441dc0f0a7fd5516b788359de51cebb6b6202edee22b9bdd10f0ab7",
+  "fig4_2_联合调度器主结果_data.csv": "402235bb4736633f91a6984d6f62698163b5b3d2498f916c2f13e96cf7e148da",
+  "fig4_3_ε前沿与控制器_data.csv": "61a0e8e36b8083d530eb4bdb5b7da3fb78dafcfee676d3d3736d54cc84c3577a",
+  "fig4_4_探测规则分解_data.csv": "aa39520b713db933c11f17a5ff308ea48239c27f4aea58a2d4a9188cb5243945",
+  "fig4_5_准入方式的违约率与拒绝率_data.csv": "aff95870503c287171ba46015419eabc3e6354509a6ec321b8777e149f93adaa",
+  "fig4_6_信念可靠性_data.csv": "79b54d3d43191addc56f9cdb041b3a4619179cfa72f817e9cc67ca1450d3a1bc",
+  "fig4_7_探测对象余量_data.csv": "8c9d00f4e1db35ec6e77353e63500c6403c517568794dff74621be68bd197ea8",
+  "fig4_8_跨规模与跨trace_data.csv": "43c57006d2b70a0c97bacf8eb147197a9491ecfc5db5197cc9dba8a1e670d834",
+  "fig4_9_训练损失变化_data.csv": "fa8fc283d7ddd480069608d9d5c1f1cedbd4934cf35ef06f141d968bfd41f492",
+  "supp4_1_校准后匹配拒绝率比较_data.csv": "3328795737b8aca799eccd926e6b51edfec01939efb2926c9b609376e6cd1373",
+  "supp4_2_队列等待与过度自信_data.csv": "061b5f023ce4a4d6a4316efbb4cc82cdfa24903904fa3602b97b74ddcb33a31a"
+}

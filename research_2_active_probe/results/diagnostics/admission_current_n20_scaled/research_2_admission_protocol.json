@@ -1,0 +1,23 @@
+{
+  "purpose": "chance versus point admission at matched rejection, current environment; no training",
+  "regime": "n20_scaled",
+  "windows": [
+    40,
+    99
+  ],
+  "controllers": {
+    "rule": "belief-fastest + random probe every step",
+    "gru": "trained GRU (epsilon 0.1) seeds [101, 198, 295]"
+  },
+  "matched_rejection_ranges": {
+    "rule": [
+      0.001059322033898305,
+      0.10460805084745763
+    ],
+    "gru": [
+      0.001147598870056497,
+      0.12323446327683614
+    ]
+  },
+  "test_block": "not used"
+}

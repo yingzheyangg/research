@@ -1,0 +1,77 @@
+{
+  "status": "complete",
+  "trials": 30,
+  "nodes": 300,
+  "tasks": 600,
+  "seed_base": 481000,
+  "output": "/Users/sienna/research/research_1_metric/results/publication/claim3_dynamic_v1",
+  "dims": {
+    "C": [
+      "c_cpu",
+      "c_gpu",
+      "c_npu"
+    ],
+    "N": [
+      "b_av",
+      "q_net"
+    ],
+    "S": [
+      "q_io",
+      "m_av",
+      "q_mem",
+      "d_av"
+    ]
+  },
+  "methods": {
+    "entropy": "entropy",
+    "critic": "critic",
+    "game_raw": "game",
+    "mean_combine": "mean_combine",
+    "equal": "equal"
+  },
+  "modes": {
+    "queue": [
+      false,
+      0.0
+    ],
+    "queue_noise": [
+      false,
+      0.15
+    ],
+    "queue_compete": [
+      true,
+      0.0
+    ],
+    "queue_compete_noise": [
+      true,
+      0.15
+    ]
+  },
+  "loads": [
+    0.5,
+    0.9
+  ],
+  "node_distribution": "uniform heterogeneity=1 redundancy=.3; shared physical state and static public mask",
+  "arrival": "Poisson gaps median(best_static_service)/(load_index * visible_nodes); shuffled balanced six suites; load index is NOT measured utilization",
+  "queue": "FCFS per node, one exclusive slot throughout transfer+local; waiters reserve no memory; no dropping feasible jobs, drain all",
+  "initial": "shared local background residual U(0,median best static service), never per-method",
+  "competition": "rack of 15 nodes, aggregate capacity .25 sum visible node link rates; fluid proportional throttle min(1,B/sum requested rates), recomputed at every event",
+  "noise": "mean-one lognormal exp(.15 Z-.5*.15^2), task/node keyed common normals; multiplies network work and local duration; hidden from selector",
+  "decision": "common task utility beta*TOPSIS+(1-beta)*match divided by 1+estimated_nominal_queue_work/deadline; no future noisy durations",
+  "independent_variable": "weights only across methods; competitor/noise switches form 2x2 within queued model",
+  "primary": "mean response / static feasible best service at load=.9, queue_compete_noise; not dynamic oracle regret",
+  "mechanism": "same-node conditional different completion fraction; timing equality atol=1e-6 s rtol=1e-8",
+  "statistics": "paired independent trial CI/Wilcoxon/Holm per load/mode; tasks are not independent replications",
+  "limits": "network contention only, local exclusive slot; no GPU kernel concurrency, packet routing or calibrated production trace",
+  "source_sha256": {
+    "run_research_1_dynamic.py": "8d69a37b519c6460b1c1a289fd1209b1f6c2865725c9e72ba1b5371f82ad1f6c",
+    "dynamic_node_selection.py": "e9d8d381308e429542d3630fea7d056024c5108c6ebcdb856ac2fd9e51a4a6ce",
+    "run_research_1_claim3_factorial.py": "03c6785cf62814c152ed6dbd24e7150ce32e0eadf29e8982e0d6167418909e7c",
+    "run_research_1_claim3_game.py": "d405d7b197938dfc544f99ef39cfdde2d83e68aed09fe5a8d3b52074995eebfb",
+    "run_research_1_revised.py": "1b171b643fb249982d0dd48c8328d6598c9eb416f3d70e7d337f1a2f68b1a607",
+    "run_research_1.py": "ac5a5fe7f180a1d25bcdd1b6db69483f68d017c62d61b47abc91e72453089606",
+    "core.py": "349776276d0301d18ae814e289f8a4b11efdbe2031a83ec18b3c6e9052f9749b",
+    "scenario.py": "c8d50c835e34df9de921c0aa6687f19c4994f35fd704c168e3634cbe69e36fe6",
+    "stats.py": "854501427e871f7b96faa55f2a2a00a4f7c05e586b74575904b5b7b4d212de68"
+  }
+}
