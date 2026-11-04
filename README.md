@@ -6,7 +6,7 @@
 |---|---|
 | [research_1_metric/](research_1_metric/README.md) | 研究一：多维算力度量与匹配评价 |
 | [research_2_active_probe/](research_2_active_probe/README.md) | 研究二：部分可观测环境下的主动探测调度 |
-| CloudSimPy/ | 独立仿真基础仓库；研究二训练环境见其 .venv/ |
+| CloudSimPy | 独立仿真基础仓库，不随本仓库提交；研究二训练环境依赖外部 CloudSimPy |
 | drl/ | 通用 DRL 环境与训练验证代码 |
 | make_pandoc_reference.py、md_to_docx.py | 通用文档转换工具 |
 
