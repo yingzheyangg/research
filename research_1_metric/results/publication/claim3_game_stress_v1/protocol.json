@@ -1,0 +1,30 @@
+{
+  "name": "高异质低冗余CPU主导混合任务",
+  "sigma_profile": "uniform",
+  "heterogeneity": 2.5,
+  "redundancy": 0.0,
+  "archetype_probs": [
+    0.82,
+    0.01,
+    0.02,
+    0.07,
+    0.08
+  ],
+  "task_mix": "balanced",
+  "trials": 30,
+  "nodes": 300,
+  "tasks_per_suite": 100,
+  "task_suites": [
+    "cpu",
+    "gpu",
+    "npu",
+    "network",
+    "storage",
+    "mixed"
+  ],
+  "selector": "score_only",
+  "candidate_set": "all true feasible nodes",
+  "primary_truth": "scenario.true_time_matrix",
+  "formula_unchanged": true,
+  "trial_summary_sha256": "af39222e7fb246591791eda89bb580cd32cab48421a725c58e96d88c9b4908a4"
+}

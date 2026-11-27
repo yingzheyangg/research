@@ -12,6 +12,19 @@
 
 两项研究的结果以各自 README 和协议为准，不能统一把 publication/ 解释为“当前正式结果”。
 
+研究一当前入口：
+
+- [研究一项目说明与运行入口](research_1_metric/README.md)
+- [研究一最终结果目录说明](research_1_metric/results/README.md)
+- [命题一：指标体系构念有效性图](research_1_metric/results/publication/thesis_core_bars_20261101/fig1_indicator_validity_bars.png)
+- [命题二：不可见节点未知语义图](research_1_metric/results/publication/claim2_unknown_mean_zero_v1/figures/claim2_three_core.png)
+- [命题三：局部感知下博弈组合图](research_1_metric/results/publication/claim3_game_stress_local_v2/figures/claim3_game_stress.png)
+- 主要实现入口：`research_1_metric/core.py`、`research_1_metric/scenario.py`、`research_1_metric/run_research_1.py`
+
+研究一最终正文图使用统一的计算—通信—存储度量矩阵。命题二采用属性偏置缺失，命题三采用
+公开节点比例0.4的局部感知压力场景；完整实验协议、统计表和结论边界以研究一项目 README
+及其 results README 为准。
+
 研究二当前入口：
 
 - [实验协议与证据边界](research_2_active_probe/EXPERIMENT_PROPOSITIONS.md)

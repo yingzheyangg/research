@@ -1,0 +1,23 @@
+{
+  "trials": 30,
+  "nodes": 300,
+  "tasks_per_trial": 300,
+  "masks": [
+    "random",
+    "attribute"
+  ],
+  "visible_ratios": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "methods": [
+    "unknown",
+    "mean"
+  ],
+  "unknown_rule": "hidden nodes excluded from candidate set",
+  "mean_rule": "hidden nodes admitted with public-node raw indicator means",
+  "truth": "original hidden node matrix and true_time_matrix",
+  "trial_results_sha256": "c2a1057345c8fea36effeaddcac3890b26a0e5cadbf914782d40254294f43e78"
+}

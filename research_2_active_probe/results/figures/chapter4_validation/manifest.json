@@ -1,0 +1,436 @@
+[
+  {
+    "name": "fig4_10_训练稳定性",
+    "kind": "三面板训练稳定性折线图（中位数＋种子范围）",
+    "caption": "训练稳定性诊断。四个Alibaba设置使用登记种子101、198、295；横轴为PPO更新次数，三个面板分别为验证J0、验证CVaR和验证拒绝率。验证记录来自独立验证窗口，不是测试块。该图用于判断训练过程是否进入稳定区间，不能单独证明理论收敛。",
+    "sources": [
+      "results/stage2_n5g2_nofree/vis0.2/gru_annealB_seed{101,198,295}/research_2_stage2_training.csv",
+      "results/stage2_n5g3_nofree/vis0.2/gru_annealB_seed{101,198,295}/research_2_stage2_training.csv",
+      "results/stage2_n10s/vis0.2/gru_annealB_seed{101,198,295}/research_2_stage2_training.csv",
+      "results/stage2_n20s/vis0.2/gru_annealB_seed{101,198,295}/research_2_stage2_training.csv"
+    ],
+    "files": {
+      "png": "figures/fig4_10_训练稳定性.png",
+      "pdf": "figures/fig4_10_训练稳定性.pdf",
+      "svg": "figures/fig4_10_训练稳定性.svg"
+    },
+    "data_file": "data/fig4_10_训练稳定性_data.csv",
+    "axes": [
+      {
+        "panel": "a",
+        "title": "",
+        "x_label": "",
+        "y_label": "验证 J0",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          500.0
+        ],
+        "y_limits": [
+          0.21996302083333336,
+          3.050984895833334
+        ],
+        "x_tick_labels": [],
+        "y_tick_labels": [
+          "$\\mathdefault{0.0}$",
+          "$\\mathdefault{0.6}$",
+          "$\\mathdefault{1.2}$",
+          "$\\mathdefault{1.8}$",
+          "$\\mathdefault{2.4}$",
+          "$\\mathdefault{3.0}$",
+          "$\\mathdefault{3.6}$"
+        ]
+      },
+      {
+        "panel": "b",
+        "title": "",
+        "x_label": "",
+        "y_label": "验证 CVaR",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          500.0
+        ],
+        "y_limits": [
+          5.914950934642885,
+          116.26658254498655
+        ],
+        "x_tick_labels": [],
+        "y_tick_labels": [
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{25}$",
+          "$\\mathdefault{50}$",
+          "$\\mathdefault{75}$",
+          "$\\mathdefault{100}$",
+          "$\\mathdefault{125}$"
+        ]
+      },
+      {
+        "panel": "c",
+        "title": "",
+        "x_label": "PPO 更新次数",
+        "y_label": "验证拒绝率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          500.0
+        ],
+        "y_limits": [
+          -0.9625,
+          20.2125
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-100}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{100}$",
+          "$\\mathdefault{200}$",
+          "$\\mathdefault{300}$",
+          "$\\mathdefault{400}$",
+          "$\\mathdefault{500}$",
+          "$\\mathdefault{600}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{-5}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{5}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{15}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{25}$"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fig4_11_训练效率",
+    "kind": "三面板训练开销折线图（随节点规模）",
+    "caption": "训练效率诊断。三面板分别展示单次PPO更新耗时、环境步吞吐率和累计训练墙钟时间。横轴为节点数N=5、10、20，对应R5-2、R10、R20；R5-3是较轻负载场景，保留在场景性能图中，不用于节点规模因果比较。细线为登记种子，粗线为种子中位数。指标直接读取训练日志，不重新运行训练。该图反映当前实现和硬件环境下的训练开销，不是算法渐近复杂度证明。",
+    "sources": [
+      "results/stage2_n5g2_nofree/vis0.2/gru_annealB_seed{101,198,295}/research_2_stage2_training.csv",
+      "results/stage2_n10s/vis0.2/gru_annealB_seed{101,198,295}/research_2_stage2_training.csv",
+      "results/stage2_n20s/vis0.2/gru_annealB_seed{101,198,295}/research_2_stage2_training.csv"
+    ],
+    "files": {
+      "png": "figures/fig4_11_训练效率.png",
+      "pdf": "figures/fig4_11_训练效率.pdf",
+      "svg": "figures/fig4_11_训练效率.svg"
+    },
+    "data_file": "data/fig4_11_训练效率_data.csv",
+    "axes": [
+      {
+        "panel": "a",
+        "title": "单次更新耗时",
+        "x_label": "节点数 N",
+        "y_label": "单次PPO更新耗时（s）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -0.1,
+          2.1
+        ],
+        "y_limits": [
+          0.5624978972191457,
+          4.894974809809355
+        ],
+        "x_tick_labels": [
+          "5",
+          "10",
+          "20"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{1}$",
+          "$\\mathdefault{2}$",
+          "$\\mathdefault{3}$",
+          "$\\mathdefault{4}$",
+          "$\\mathdefault{5}$"
+        ]
+      },
+      {
+        "panel": "b",
+        "title": "环境步吞吐率",
+        "x_label": "节点数 N",
+        "y_label": "环境步吞吐率（步/s）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -0.1,
+          2.1
+        ],
+        "y_limits": [
+          255.43389661666782,
+          1832.5395464909343
+        ],
+        "x_tick_labels": [
+          "5",
+          "10",
+          "20"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{200}$",
+          "$\\mathdefault{400}$",
+          "$\\mathdefault{600}$",
+          "$\\mathdefault{800}$",
+          "$\\mathdefault{1000}$",
+          "$\\mathdefault{1200}$",
+          "$\\mathdefault{1400}$",
+          "$\\mathdefault{1600}$",
+          "$\\mathdefault{1800}$",
+          "$\\mathdefault{2000}$"
+        ]
+      },
+      {
+        "panel": "c",
+        "title": "累计墙钟时间",
+        "x_label": "节点数 N",
+        "y_label": "累计训练墙钟时间（h）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -0.1,
+          2.1
+        ],
+        "y_limits": [
+          0.5840852696730435,
+          4.504324172699751
+        ],
+        "x_tick_labels": [
+          "5",
+          "10",
+          "20"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{0.5}$",
+          "$\\mathdefault{1.0}$",
+          "$\\mathdefault{1.5}$",
+          "$\\mathdefault{2.0}$",
+          "$\\mathdefault{2.5}$",
+          "$\\mathdefault{3.0}$",
+          "$\\mathdefault{3.5}$",
+          "$\\mathdefault{4.0}$",
+          "$\\mathdefault{4.5}$",
+          "$\\mathdefault{5.0}$"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fig4_12_场景性能总览",
+    "kind": "三面板场景折线图＋95%区间",
+    "caption": "Alibaba测试块场景性能总览。三个面板分别展示全到达任务准时完成率、接纳任务违约率和拒绝率。点为窗口均值，误差棒为按窗口重采样2000次（种子20261023）的点态95%区间。折线仅连接四个预定义场景，便于比较场景顺序，不表示连续插值或单因素因果趋势；三种控制器使用同一批测试窗口。具体登记P1/P2差值和Bonferroni区间仍以图4-8和comparison.csv为准。",
+    "sources": [
+      "results/final_test_decoupled/<regime>/research_2_decoupled_episodes.csv"
+    ],
+    "files": {
+      "png": "figures/fig4_12_场景性能总览.png",
+      "pdf": "figures/fig4_12_场景性能总览.pdf",
+      "svg": "figures/fig4_12_场景性能总览.svg"
+    },
+    "data_file": "data/fig4_12_场景性能总览_data.csv",
+    "axes": [
+      {
+        "panel": "a",
+        "title": "准时完成率（局部放大）",
+        "x_label": "实验设置（预定义场景）",
+        "y_label": "全到达任务准时完成率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -0.2,
+          3.2
+        ],
+        "y_limits": [
+          64.0,
+          94.0
+        ],
+        "x_tick_labels": [
+          "R5-2",
+          "R5-3",
+          "R10",
+          "R20"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{60}$",
+          "$\\mathdefault{65}$",
+          "$\\mathdefault{70}$",
+          "$\\mathdefault{75}$",
+          "$\\mathdefault{80}$",
+          "$\\mathdefault{85}$",
+          "$\\mathdefault{90}$",
+          "$\\mathdefault{95}$"
+        ]
+      },
+      {
+        "panel": "b",
+        "title": "接纳任务违约率（局部放大）",
+        "x_label": "实验设置（预定义场景）",
+        "y_label": "接纳任务违约率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -0.2,
+          3.2
+        ],
+        "y_limits": [
+          2.0,
+          24.0
+        ],
+        "x_tick_labels": [
+          "R5-2",
+          "R5-3",
+          "R10",
+          "R20"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{5}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{15}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{25}$"
+        ]
+      },
+      {
+        "panel": "c",
+        "title": "拒绝率（局部放大）",
+        "x_label": "实验设置（预定义场景）",
+        "y_label": "拒绝率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -0.2,
+          3.2
+        ],
+        "y_limits": [
+          1.0,
+          24.0
+        ],
+        "x_tick_labels": [
+          "R5-2",
+          "R5-3",
+          "R10",
+          "R20"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{5}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{15}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{25}$"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fig4_13_四方法场景对比",
+    "kind": "三面板四方法场景折线图＋95%区间（局部放大）",
+    "caption": "四方法场景对比。无探测贪心、匹配启发式、GRU＋随机探测和本文解耦控制器在四个Alibaba测试设置下的准时完成率、接纳任务违约率和拒绝率。点为窗口均值，误差棒为2000次窗口bootstrap点态95%区间。四个设置是分类场景，折线用于比较场景顺序，不表示单因素连续趋势。普通前馈PPO不纳入本图，因为现有FF结果属于旧的10节点、每步一个任务协议，不能与当前四设置直接合并。",
+    "sources": [
+      "results/final_test_decoupled/<regime>/research_2_decoupled_episodes.csv"
+    ],
+    "files": {
+      "png": "figures/fig4_13_四方法场景对比.png",
+      "pdf": "figures/fig4_13_四方法场景对比.pdf",
+      "svg": "figures/fig4_13_四方法场景对比.svg"
+    },
+    "data_file": "data/fig4_13_四方法场景对比_data.csv",
+    "axes": [
+      {
+        "panel": "a",
+        "title": "准时完成率（局部放大）",
+        "x_label": "实验设置（预定义场景）",
+        "y_label": "全到达任务准时完成率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -0.2,
+          3.2
+        ],
+        "y_limits": [
+          64.0,
+          94.0
+        ],
+        "x_tick_labels": [
+          "R5-2",
+          "R5-3",
+          "R10",
+          "R20"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{60}$",
+          "$\\mathdefault{65}$",
+          "$\\mathdefault{70}$",
+          "$\\mathdefault{75}$",
+          "$\\mathdefault{80}$",
+          "$\\mathdefault{85}$",
+          "$\\mathdefault{90}$",
+          "$\\mathdefault{95}$"
+        ]
+      },
+      {
+        "panel": "b",
+        "title": "接纳任务违约率（局部放大）",
+        "x_label": "实验设置（预定义场景）",
+        "y_label": "接纳任务违约率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -0.2,
+          3.2
+        ],
+        "y_limits": [
+          2.0,
+          24.0
+        ],
+        "x_tick_labels": [
+          "R5-2",
+          "R5-3",
+          "R10",
+          "R20"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{5}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{15}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{25}$"
+        ]
+      },
+      {
+        "panel": "c",
+        "title": "拒绝率（局部放大）",
+        "x_label": "实验设置（预定义场景）",
+        "y_label": "拒绝率（%）",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          -0.2,
+          3.2
+        ],
+        "y_limits": [
+          1.0,
+          24.0
+        ],
+        "x_tick_labels": [
+          "R5-2",
+          "R5-3",
+          "R10",
+          "R20"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{5}$",
+          "$\\mathdefault{10}$",
+          "$\\mathdefault{15}$",
+          "$\\mathdefault{20}$",
+          "$\\mathdefault{25}$"
+        ]
+      }
+    ]
+  }
+]

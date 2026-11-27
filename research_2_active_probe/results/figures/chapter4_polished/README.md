@@ -10,6 +10,7 @@
 | [docs/实验结果图坐标汇总.md](docs/实验结果图坐标汇总.md) | 指标范围、实际记录、显示范围和差值方向 |
 | [docs/实验结果图坐标汇总.csv](docs/实验结果图坐标汇总.csv) | 同表CSV，共29个子图 |
 | [docs/图型分析与图注.md](docs/图型分析与图注.md) | 可供正文使用的统计解释，不嵌入图片 |
+| [docs/图型替换记录_20261108.md](docs/图型替换记录_20261108.md) | 本次4张图的图型替换与理由 |
 | manifest.json | 图名、来源、尺寸、坐标及相对交付路径 |
 | audit/profiles/ | 来源数据剖析 |
 | audit/layout/、audit/previews/、audit/grayscale/ | 当前单图版面审计、预览和灰度检查 |

@@ -3,11 +3,11 @@
     "name": "fig4_1_信息缺口与探测价值",
     "exact_size_inches": [
       6.3,
-      3.7
+      4.0
     ],
     "png_px": [
       3780,
-      2220
+      2400
     ],
     "dpi": [
       599.9988,
@@ -23,11 +23,11 @@
     "name": "fig4_2_联合调度器主结果",
     "exact_size_inches": [
       6.3,
-      3.9
+      4.2
     ],
     "png_px": [
       3780,
-      2340
+      2520
     ],
     "dpi": [
       599.9988,
@@ -203,19 +203,19 @@
     "name": "supp4_2_队列等待与过度自信",
     "exact_size_inches": [
       6.3,
-      3.9
+      4.1
     ],
     "png_px": [
       3780,
-      2340
+      2460
     ],
     "dpi": [
       599.9988,
       599.9988
     ],
     "embedded_fonts": [
-      "/CIROTW+STSongti-SC-Regular",
-      "/GEYWQA+TimesNewRomanPSMT"
+      "/EMKNBB+STSongti-SC-Regular",
+      "/BXFWDS+TimesNewRomanPSMT"
     ],
     "passed": true
   }

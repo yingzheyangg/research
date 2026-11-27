@@ -1,0 +1,21 @@
+{
+  "selected_conditions": [
+    {
+      "mask": "attribute",
+      "visible_ratio": 0.2,
+      "label": "公开节点比例=0.2"
+    },
+    {
+      "mask": "attribute",
+      "visible_ratio": 0.4,
+      "label": "公开节点比例=0.4"
+    },
+    {
+      "mask": "attribute",
+      "visible_ratio": 0.6,
+      "label": "公开节点比例=0.6"
+    }
+  ],
+  "selection_rule": "three attribute-biased missingness conditions at visible ratios 0.2, 0.4 and 0.6",
+  "metric": "valid task regret ratio relative to the true best feasible node"
+}

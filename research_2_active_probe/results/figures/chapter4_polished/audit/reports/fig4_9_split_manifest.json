@@ -1,0 +1,174 @@
+[
+  {
+    "name": "fig4_9_a_总训练损失",
+    "kind": "独立训练损失折线图（原始轨迹＋20更新滑动均值及种子范围）",
+    "caption": "四组设置各含原登记模型种子101、198、295；PPO更新1–489。浅细线为3个种子的原始轨迹；粗线为各种子尾随20次更新滑动平均的算术均值，前19次使用已有更新；浅色带为3条平滑轨迹的最小值至最大值，不是置信区间。仅成本价值损失使用对数纵轴。训练损失用于过程诊断，不能直接排名测试性能。",
+    "size_inches": [
+      6.3,
+      3.2
+    ],
+    "width_mm": 160.0,
+    "sources": [
+      "results/figures/chapter4_polished/data/fig4_9_训练损失变化_data.csv"
+    ],
+    "layout_issues": [],
+    "files": {
+      "png": "figures/fig4_9_a_总训练损失.png",
+      "pdf": "figures/fig4_9_a_总训练损失.pdf",
+      "svg": "figures/fig4_9_a_总训练损失.svg"
+    },
+    "data_file": "data/fig4_9_a_总训练损失_data.csv",
+    "grayscale_file": "audit/grayscale/fig4_9_a_总训练损失_grayscale.png",
+    "body_notes": [],
+    "axes": [
+      {
+        "panel": "",
+        "title": "总训练损失",
+        "x_label": "PPO 更新次数",
+        "y_label": "总训练损失",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          500.0
+        ],
+        "y_limits": [
+          0.0,
+          27.50860020858054
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-100}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{100}$",
+          "$\\mathdefault{200}$",
+          "$\\mathdefault{300}$",
+          "$\\mathdefault{400}$",
+          "$\\mathdefault{500}$",
+          "$\\mathdefault{600}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{8}$",
+          "$\\mathdefault{16}$",
+          "$\\mathdefault{24}$",
+          "$\\mathdefault{32}$"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fig4_9_b_策略损失",
+    "kind": "独立训练损失折线图（原始轨迹＋20更新滑动均值及种子范围）",
+    "caption": "四组设置各含原登记模型种子101、198、295；PPO更新1–489。浅细线为3个种子的原始轨迹；粗线为各种子尾随20次更新滑动平均的算术均值，前19次使用已有更新；浅色带为3条平滑轨迹的最小值至最大值，不是置信区间。仅成本价值损失使用对数纵轴。训练损失用于过程诊断，不能直接排名测试性能。",
+    "size_inches": [
+      6.3,
+      3.2
+    ],
+    "width_mm": 160.0,
+    "sources": [
+      "results/figures/chapter4_polished/data/fig4_9_训练损失变化_data.csv"
+    ],
+    "layout_issues": [],
+    "files": {
+      "png": "figures/fig4_9_b_策略损失.png",
+      "pdf": "figures/fig4_9_b_策略损失.pdf",
+      "svg": "figures/fig4_9_b_策略损失.svg"
+    },
+    "data_file": "data/fig4_9_b_策略损失_data.csv",
+    "grayscale_file": "audit/grayscale/fig4_9_b_策略损失_grayscale.png",
+    "body_notes": [],
+    "axes": [
+      {
+        "panel": "",
+        "title": "策略损失",
+        "x_label": "PPO 更新次数",
+        "y_label": "策略损失",
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_limits": [
+          0.0,
+          500.0
+        ],
+        "y_limits": [
+          -0.014679848290325027,
+          0.007288757559945225
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-100}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{100}$",
+          "$\\mathdefault{200}$",
+          "$\\mathdefault{300}$",
+          "$\\mathdefault{400}$",
+          "$\\mathdefault{500}$",
+          "$\\mathdefault{600}$"
+        ],
+        "y_tick_labels": [
+          "-0.018",
+          "-0.012",
+          "-0.006",
+          "0.000",
+          "0.006",
+          "0.012"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fig4_9_c_成本价值损失",
+    "kind": "独立训练损失折线图（原始轨迹＋20更新滑动均值及种子范围）",
+    "caption": "四组设置各含原登记模型种子101、198、295；PPO更新1–489。浅细线为3个种子的原始轨迹；粗线为各种子尾随20次更新滑动平均的算术均值，前19次使用已有更新；浅色带为3条平滑轨迹的最小值至最大值，不是置信区间。仅成本价值损失使用对数纵轴。训练损失用于过程诊断，不能直接排名测试性能。",
+    "size_inches": [
+      6.3,
+      3.2
+    ],
+    "width_mm": 160.0,
+    "sources": [
+      "results/figures/chapter4_polished/data/fig4_9_训练损失变化_data.csv"
+    ],
+    "layout_issues": [],
+    "files": {
+      "png": "figures/fig4_9_c_成本价值损失.png",
+      "pdf": "figures/fig4_9_c_成本价值损失.pdf",
+      "svg": "figures/fig4_9_c_成本价值损失.svg"
+    },
+    "data_file": "data/fig4_9_c_成本价值损失_data.csv",
+    "grayscale_file": "audit/grayscale/fig4_9_c_成本价值损失_grayscale.png",
+    "body_notes": [],
+    "axes": [
+      {
+        "panel": "",
+        "title": "成本价值损失",
+        "x_label": "PPO 更新次数",
+        "y_label": "成本价值损失（对数刻度）",
+        "x_scale": "linear",
+        "y_scale": "log",
+        "x_limits": [
+          0.0,
+          500.0
+        ],
+        "y_limits": [
+          0.0032060571979735312,
+          1.9512885032438916
+        ],
+        "x_tick_labels": [
+          "$\\mathdefault{-100}$",
+          "$\\mathdefault{0}$",
+          "$\\mathdefault{100}$",
+          "$\\mathdefault{200}$",
+          "$\\mathdefault{300}$",
+          "$\\mathdefault{400}$",
+          "$\\mathdefault{500}$",
+          "$\\mathdefault{600}$"
+        ],
+        "y_tick_labels": [
+          "$\\mathdefault{10^{-3}}$",
+          "$\\mathdefault{10^{-2}}$",
+          "$\\mathdefault{10^{-1}}$",
+          "$\\mathdefault{10^{0}}$",
+          "$\\mathdefault{10^{1}}$"
+        ]
+      }
+    ]
+  }
+]

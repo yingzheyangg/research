@@ -1,17 +1,17 @@
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_1_信息缺口与探测价值.pdf ---
-  category: vector  ext: pdf  size: 41696 B
+  category: vector  ext: pdf  size: 29684 B
   [WARN] PDF 中以下字体可能未嵌入: /CDMORN+TimesNewRomanPSMT, /FAQOGL+STSongti-SC-Regular. 导致他人电脑打开变成替代字体。
   >>> verdict: WARN
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_2_联合调度器主结果.pdf ---
-  category: vector  ext: pdf  size: 51884 B
+  category: vector  ext: pdf  size: 38450 B
   [WARN] PDF 中以下字体可能未嵌入: /HEXTZT+STSongti-SC-Regular, /FINEGI+TimesNewRomanPSMT. 导致他人电脑打开变成替代字体。
   >>> verdict: WARN
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_3_ε前沿与控制器.pdf ---
   category: vector  ext: pdf  size: 35415 B
-  [WARN] PDF 中以下字体可能未嵌入: /GOSLUO+TimesNewRomanPSMT, /HKZSTT+STSongti-SC-Regular. 导致他人电脑打开变成替代字体。
+  [WARN] PDF 中以下字体可能未嵌入: /HKZSTT+STSongti-SC-Regular, /GOSLUO+TimesNewRomanPSMT. 导致他人电脑打开变成替代字体。
   >>> verdict: WARN
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_4_探测规则分解.pdf ---
@@ -25,7 +25,7 @@
   >>> verdict: WARN
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_6_信念可靠性.pdf ---
-  category: vector  ext: pdf  size: 30371 B
+  category: vector  ext: pdf  size: 29073 B
   [WARN] PDF 中以下字体可能未嵌入: /HEKIKZ+TimesNewRomanPSMT, /EARGQF+STSongti-SC-Regular. 导致他人电脑打开变成替代字体。
   >>> verdict: WARN
 
@@ -36,12 +36,12 @@
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_8_跨规模与跨trace.pdf ---
   category: vector  ext: pdf  size: 33554 B
-  [WARN] PDF 中以下字体可能未嵌入: /GDWUMA+TimesNewRomanPSMT, /DVHGJZ+STSongti-SC-Regular. 导致他人电脑打开变成替代字体。
+  [WARN] PDF 中以下字体可能未嵌入: /DVHGJZ+STSongti-SC-Regular, /GDWUMA+TimesNewRomanPSMT. 导致他人电脑打开变成替代字体。
   >>> verdict: WARN
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_9_训练损失变化.pdf ---
   category: vector  ext: pdf  size: 270951 B
-  [WARN] PDF 中以下字体可能未嵌入: /BOEVGD+STSongti-SC-Regular, /GAWSUW+TimesNewRomanPSMT. 导致他人电脑打开变成替代字体。
+  [WARN] PDF 中以下字体可能未嵌入: /GAWSUW+TimesNewRomanPSMT, /BOEVGD+STSongti-SC-Regular. 导致他人电脑打开变成替代字体。
   >>> verdict: WARN
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/supp4_1_校准后匹配拒绝率比较.pdf ---
@@ -50,18 +50,18 @@
   >>> verdict: WARN
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/supp4_2_队列等待与过度自信.pdf ---
-  category: vector  ext: pdf  size: 33246 B
-  [WARN] PDF 中以下字体可能未嵌入: /GEYWQA+TimesNewRomanPSMT, /CIROTW+STSongti-SC-Regular. 导致他人电脑打开变成替代字体。
+  category: vector  ext: pdf  size: 37671 B
+  [WARN] PDF 中以下字体可能未嵌入: /BXFWDS+TimesNewRomanPSMT, /EMKNBB+STSongti-SC-Regular. 导致他人电脑打开变成替代字体。
   >>> verdict: WARN
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_1_信息缺口与探测价值.png ---
-  category: raster  ext: png  size: 269054 B
-  pixels: 3780x2220  dpi: (599.9988, 599.9988)
+  category: raster  ext: png  size: 189208 B
+  pixels: 3780x2400  dpi: (599.9988, 599.9988)
   [PASS] 无问题。
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_2_联合调度器主结果.png ---
-  category: raster  ext: png  size: 346316 B
-  pixels: 3780x2340  dpi: (599.9988, 599.9988)
+  category: raster  ext: png  size: 284367 B
+  pixels: 3780x2520  dpi: (599.9988, 599.9988)
   [PASS] 无问题。
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_3_ε前沿与控制器.png ---
@@ -80,7 +80,7 @@
   [PASS] 无问题。
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_6_信念可靠性.png ---
-  category: raster  ext: png  size: 492048 B
+  category: raster  ext: png  size: 421042 B
   pixels: 3780x3300  dpi: (599.9988, 599.9988)
   [PASS] 无问题。
 
@@ -105,16 +105,16 @@
   [PASS] 无问题。
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/supp4_2_队列等待与过度自信.png ---
-  category: raster  ext: png  size: 293145 B
-  pixels: 3780x2340  dpi: (599.9988, 599.9988)
+  category: raster  ext: png  size: 371901 B
+  pixels: 3780x2460  dpi: (599.9988, 599.9988)
   [PASS] 无问题。
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_1_信息缺口与探测价值.svg ---
-  category: vector  ext: svg  size: 92821 B
+  category: vector  ext: svg  size: 24238 B
   [PASS] 无问题。
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_2_联合调度器主结果.svg ---
-  category: vector  ext: svg  size: 117361 B
+  category: vector  ext: svg  size: 47291 B
   [PASS] 无问题。
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_3_ε前沿与控制器.svg ---
@@ -130,7 +130,7 @@
   [PASS] 无问题。
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_6_信念可靠性.svg ---
-  category: vector  ext: svg  size: 61522 B
+  category: vector  ext: svg  size: 64096 B
   [PASS] 无问题。
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/fig4_7_探测对象余量.svg ---
@@ -150,17 +150,18 @@
   [PASS] 无问题。
 
 --- research_2_active_probe/results/figures/chapter4_polished/figures/supp4_2_队列等待与过度自信.svg ---
-  category: vector  ext: svg  size: 26476 B
-  [PASS] 无问题。
+  category: vector  ext: svg  size: 38509 B
+  [WARN] SVG 中包含 base64 嵌入的位图——会丢失矢量优势。检查是否在 plot 中误用了 imshow 或图像贴图。
+  >>> verdict: WARN
 
 --- research_2_active_probe/results/figures/chapter4_polished/audit/grayscale/fig4_1_信息缺口与探测价值_grayscale.png ---
-  category: raster  ext: png  size: 132931 B
-  pixels: 3780x2220  dpi: (599.9988, 599.9988)
+  category: raster  ext: png  size: 93672 B
+  pixels: 3780x2400  dpi: (599.9988, 599.9988)
   [PASS] 无问题。
 
 --- research_2_active_probe/results/figures/chapter4_polished/audit/grayscale/fig4_2_联合调度器主结果_grayscale.png ---
-  category: raster  ext: png  size: 169491 B
-  pixels: 3780x2340  dpi: (599.9988, 599.9988)
+  category: raster  ext: png  size: 139775 B
+  pixels: 3780x2520  dpi: (599.9988, 599.9988)
   [PASS] 无问题。
 
 --- research_2_active_probe/results/figures/chapter4_polished/audit/grayscale/fig4_3_ε前沿与控制器_grayscale.png ---
@@ -179,7 +180,7 @@
   [PASS] 无问题。
 
 --- research_2_active_probe/results/figures/chapter4_polished/audit/grayscale/fig4_6_信念可靠性_grayscale.png ---
-  category: raster  ext: png  size: 240405 B
+  category: raster  ext: png  size: 208654 B
   pixels: 3780x3300  dpi: (599.9988, 599.9988)
   [PASS] 无问题。
 
@@ -204,7 +205,7 @@
   [PASS] 无问题。
 
 --- research_2_active_probe/results/figures/chapter4_polished/audit/grayscale/supp4_2_队列等待与过度自信_grayscale.png ---
-  category: raster  ext: png  size: 150649 B
-  pixels: 3780x2340  dpi: (599.9988, 599.9988)
+  category: raster  ext: png  size: 176573 B
+  pixels: 3780x2460  dpi: (599.9988, 599.9988)
   [PASS] 无问题。
 

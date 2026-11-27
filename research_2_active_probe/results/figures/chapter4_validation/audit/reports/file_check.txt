@@ -1,0 +1,77 @@
+
+--- research_2_active_probe/results/figures/chapter4_validation/figures/fig4_10_训练稳定性.pdf ---
+  category: vector  ext: pdf  size: 41167 B
+  [WARN] PDF 中以下字体可能未嵌入: /TPEKER+TimesNewRomanPSMT, /ZVOLFH+STSongti-SC-Regular. 导致他人电脑打开变成替代字体。
+  >>> verdict: WARN
+
+--- research_2_active_probe/results/figures/chapter4_validation/figures/fig4_11_训练效率.pdf ---
+  category: vector  ext: pdf  size: 33709 B
+  [WARN] PDF 中以下字体可能未嵌入: /CXHUUC+STSongti-SC-Regular, /GDEJST+TimesNewRomanPSMT. 导致他人电脑打开变成替代字体。
+  >>> verdict: WARN
+
+--- research_2_active_probe/results/figures/chapter4_validation/figures/fig4_12_场景性能总览.pdf ---
+  category: vector  ext: pdf  size: 40588 B
+  [WARN] PDF 中以下字体可能未嵌入: /FGNXFO+TimesNewRomanPSMT, /DEBOHP+STSongti-SC-Regular. 导致他人电脑打开变成替代字体。
+  >>> verdict: WARN
+
+--- research_2_active_probe/results/figures/chapter4_validation/figures/fig4_13_四方法场景对比.pdf ---
+  category: vector  ext: pdf  size: 42924 B
+  [WARN] PDF 中以下字体可能未嵌入: /FGNXFO+TimesNewRomanPSMT, /FRYDUV+STSongti-SC-Regular. 导致他人电脑打开变成替代字体。
+  >>> verdict: WARN
+
+--- research_2_active_probe/results/figures/chapter4_validation/figures/fig4_10_训练稳定性.png ---
+  category: raster  ext: png  size: 682080 B
+  pixels: 3780x4200  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_validation/figures/fig4_11_训练效率.png ---
+  category: raster  ext: png  size: 384228 B
+  pixels: 4260x2100  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_validation/figures/fig4_12_场景性能总览.png ---
+  category: raster  ext: png  size: 569354 B
+  pixels: 4920x2340  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_validation/figures/fig4_13_四方法场景对比.png ---
+  category: raster  ext: png  size: 642492 B
+  pixels: 5040x2340  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_validation/figures/fig4_10_训练稳定性.svg ---
+  category: vector  ext: svg  size: 165016 B
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_validation/figures/fig4_11_训练效率.svg ---
+  category: vector  ext: svg  size: 79747 B
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_validation/figures/fig4_12_场景性能总览.svg ---
+  category: vector  ext: svg  size: 92477 B
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_validation/figures/fig4_13_四方法场景对比.svg ---
+  category: vector  ext: svg  size: 100972 B
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_validation/audit/grayscale/fig4_10_训练稳定性_grayscale.png ---
+  category: raster  ext: png  size: 287129 B
+  pixels: 3780x4200  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_validation/audit/grayscale/fig4_11_训练效率_grayscale.png ---
+  category: raster  ext: png  size: 180320 B
+  pixels: 4260x2100  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_validation/audit/grayscale/fig4_12_场景性能总览_grayscale.png ---
+  category: raster  ext: png  size: 272849 B
+  pixels: 4920x2340  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+
+--- research_2_active_probe/results/figures/chapter4_validation/audit/grayscale/fig4_13_四方法场景对比_grayscale.png ---
+  category: raster  ext: png  size: 304790 B
+  pixels: 5040x2340  dpi: (599.9988, 599.9988)
+  [PASS] 无问题。
+

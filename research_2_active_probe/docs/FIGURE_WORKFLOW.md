@@ -39,7 +39,7 @@ $PLOT_PY research_2_active_probe/plot_chapter4_polished.py
 $PLOT_PY research_2_active_probe/plot_chapter4_polished.py --export
 ~~~
 
-可用 --only 11 单独重画图4-9。其他编号：1–8为图4-1至4-8；9为补图S4-1；10为补图S4-2。索引、manifest、坐标表会合并保留其他已生成图的元数据。--output 可指定独立输出根目录，内部同样采用 figures/data/docs/audit 层级。
+可用 --only 1 2 单独重画图4-1、图4-2；--only 6 重画可靠性散点图；--only 10 重画补图S4-2热力图；--only 11 重画图4-9训练损失。其他编号：1–8为图4-1至4-8；9为补图S4-1；10为补图S4-2；11为图4-9。索引、manifest、坐标表会合并保留其他已生成图的元数据。--output 可指定独立输出根目录，内部同样采用 figures/data/docs/audit 层级。
 
 ## 当前检查
 

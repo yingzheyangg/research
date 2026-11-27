@@ -51,3 +51,25 @@
 - `publication/claims/`: focused three-claim validation used for the thesis body. It contains
   the revised C/N/S indicator grouping, unknown-versus-zero missingness experiment, downstream
   utility baselines, three figures, trial-level paired statistics, and the reproducibility protocol.
+
+## 最终正文核心结果（2026-11-08）
+
+正文最终采用三组核心图：
+
+1. **命题一：指标体系构念有效性**
+   - 图件：`publication/thesis_core_bars_20261101/fig1_indicator_validity_bars.{png,pdf,svg}`
+   - 内容：计算、通信、存储三类指标的嵌套消融、资源响应方向和任务效标相关性。
+
+2. **命题二：不可见节点的未知语义**
+   - 图件：`publication/claim2_unknown_mean_zero_v1/figures/claim2_three_core.{png,pdf,svg}`
+   - 内容：属性偏置缺失下，公开节点比例0.2、0.4、0.6时，未知排除、零填充和均值填补的有效任务相对完成时间比比较。
+   - 纵坐标定义：\(R_T=T_{\mathrm{sel}}/T_{\mathrm{best}}\)，其中最优基准限定为当前可见候选节点。
+
+3. **命题三：局部感知下的博弈组合赋权**
+   - 图件：`publication/claim3_game_stress_local_v2/figures/claim3_game_stress.{png,pdf,svg}`
+   - 内容：属性偏置缺失、公开比例0.4、NPU边缘节点占主导的高异质低冗余场景；比较熵权、CRITIC、博弈组合和等权的平均与尾部 \(R_T\)。
+   - 说明：图中为核心基线的正文展示，算术平均结果保留在 `trial_summary.csv` 和 `statistics.csv` 中。完整数据表明博弈组合相对于熵权、CRITIC和等权具有条件性优势，但不宣称相对于算术平均也普遍最优。
+
+三组图均为30个独立 trial 的统计结果，柱高为均值，误差线为 trial 级 bootstrap 95%置信区间，
+散点为 trial 结果。局部感知图的实验协议、可见性统计和配对检验见：
+`publication/claim3_game_stress_local_v2/protocol.json`、`visibility.csv` 和 `statistics.csv`。

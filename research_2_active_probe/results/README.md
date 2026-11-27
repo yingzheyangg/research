@@ -4,7 +4,9 @@
 
 ## 当前论文图与说明
 
+- [P90 Finish Greedy 补充对比总索引](scheduler_p90_all_20261124/RESULTS.md) 包含任务量和节点数趋势、固定场景、Alibaba 测试、Azure 迁移、启发式参数调优、可见率和准入对比。
 - [11张独立结果图索引](figures/chapter4_polished/独立结果图索引.md)：图4-1至4-9和补图S4-1、S4-2，包含训练损失曲线。
+- [三张验证图索引](figures/chapter4_validation/README.md)：训练稳定性、训练效率和各场景调度性能；读取已有日志和测试块结果，不重跑训练。
 - [坐标汇总](figures/chapter4_polished/docs/实验结果图坐标汇总.md)：指标允许取值、实际记录和显示范围分开列示。
 - [正文说明](figures/chapter4_polished/docs/图型分析与图注.md)：样本量、差值方向、统计区间和限制；不嵌入图片。
 - [绘图重现步骤](../docs/FIGURE_WORKFLOW.md)。

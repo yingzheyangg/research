@@ -1,0 +1,15 @@
+{
+  "figures": 4,
+  "source_logs": 12,
+  "registered_seeds": [
+    101,
+    198,
+    295
+  ],
+  "stability_records": 1764,
+  "efficiency_records": 27,
+  "performance_records": 36,
+  "four_method_records": 48,
+  "all_source_values_verified": true,
+  "separate_single_page_outputs": true
+}
