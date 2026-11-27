@@ -132,7 +132,8 @@ def save(fig, name, caption, kind, sources):
     for directory in ('figures', 'data', 'docs', 'audit/layout', 'audit/previews', 'audit/grayscale', 'audit/reports'):
         (OUT / directory).mkdir(parents=True, exist_ok=True)
     # Reuse the former footnote area for the chart; no explanatory footer in the image.
-    fig.subplots_adjust(bottom=.15 if len(fig.axes) <= 2 else .105)
+    if not getattr(fig, '_keep_layout', False):
+        fig.subplots_adjust(bottom=.15 if len(fig.axes) <= 2 else .105)
     assert not any(t.get_text().strip() for t in fig.texts), 'Explanatory prose must stay outside images'
     fig.set_dpi(100)
     fig.canvas.draw()
@@ -156,18 +157,22 @@ def save(fig, name, caption, kind, sources):
         gray=Image.open(OUT / 'audit/grayscale' / f'{name}_grayscale.png')
         gray.thumbnail((1100, 1300))
         gray.save(OUT / 'audit/previews' / f'{name}_gray_preview.png')
+    marked_axes=[ax for ax in fig.axes if getattr(ax, '_is_data_axis', False)]
+    data_axes=marked_axes or [ax for ax in fig.axes
+                              if ax.get_subplotspec() is not None
+                              and (ax.get_xlabel() or ax.get_ylabel() or ax.get_title())]
     MANIFEST.append(dict(name=name, kind=kind, caption=caption, size_inches=size,
                          width_mm=round(size[0]*25.4, 1), sources=sources, layout_issues=issues,
                          files={ext:f'figures/{name}.{ext}' for ext in ('png','pdf','svg')},
                          data_file=f'data/{name}_data.csv', grayscale_file=f'audit/grayscale/{name}_grayscale.png',
                          body_notes=getattr(fig, '_body_notes', []), axes=[dict(
-                             panel=chr(97+i) if len(fig.axes)>1 else '',
+                             panel=chr(97+i) if len(data_axes)>1 else '',
                              title=ax.get_title(), x_label=ax.get_xlabel(), y_label=ax.get_ylabel(),
                              x_scale=ax.get_xscale(), y_scale=ax.get_yscale(),
                              x_limits=list(ax.get_xlim()), y_limits=list(ax.get_ylim()),
                              x_tick_labels=[t.get_text() for t in ax.get_xticklabels()],
                              y_tick_labels=[t.get_text() for t in ax.get_yticklabels()]
-                         ) for i,ax in enumerate(fig.axes)]))
+                         ) for i,ax in enumerate(data_axes)]))
     plt.close(fig)
     print('PASS', name)
 
@@ -192,46 +197,61 @@ def bar_axis(ax, ylabel, ylim):
     ax.grid(axis='y')
 
 def fig1():
-    fig, ax = plt.subplots(figsize=(6.3, 3.7))
-    fig.subplots_adjust(left=.10, right=.98, bottom=.23, top=.79)
+    fig, ax = plt.subplots(figsize=(6.3, 4.0))
+    fig.subplots_adjust(left=.27, right=.97, bottom=.17, top=.79)
     series = ['none', 'matched', 'decoupled', 'reveal']
     names = ['无探测启发式', '匹配基线（随机探测）', '解耦控制器', '揭示状态（参照）']
     for i, g in enumerate(REGIMES):
         df = episode('final_test_decoupled', g)
         for k, key in enumerate(series):
             v = interval(wm(df, ARMS[key], 'ontime_rate_all'))*100
-            summary_bar(ax, i+(k-1.5)*.20, v[0], .18, key, ci=v[1:])
-            record(regime=g, arm=ARMS[key], mean=v[0], ci_low=v[1], ci_high=v[2], n_windows=df.window.nunique())
-    bar_axis(ax, '全到达任务准时完成率（%）', (0,100))
-    ax.yaxis.set_major_locator(MultipleLocator(20))
-    legend(fig, [bar_proxy(key,n) for key,n in zip(series,names)], 2)
-    note(fig, 'Alibaba 测试块；柱高为窗口均值，误差棒为 95% bootstrap 区间。\n模型先按窗口平均；窗口数依次为 96、300、198、99；纵轴从零开始。')
+            forest_point(ax, i+(k-1.5)*.18, v, key)
+            record(regime=g, arm=ARMS[key], mean=v[0], ci_low=v[1], ci_high=v[2],
+                   n_windows=df.window.nunique())
+    group_axis(ax, list(LABELS.values()), '全到达任务准时完成率（%）', (0,100))
+    ax.xaxis.set_major_locator(MultipleLocator(20))
+    legend(fig, [proxy(key,n) for key,n in zip(series,names)], 2)
+    note(fig, 'Alibaba 测试块；点为窗口均值，横线为 95% bootstrap 区间。模型先按窗口平均。')
     save(fig, 'fig4_1_信息缺口与探测价值',
-         '探索性信息缺口比较。Alibaba 测试块，读取登记确认实验中的描述性结果，不构成新增登记检验。准时完成率的分母含全部到达任务，拒绝及未服务计不准时。GRU含3个训练种子（101、198、295），先按窗口平均；启发式每窗口1条。每设置窗口数依次96、300、198、99。柱高为窗口均值，误差棒为按窗口重采样2000次（种子20261023）的点态95%百分位区间，仅表示窗口抽样不确定性。纵轴为0–100%，颜色和纹理区分方法。揭示状态为信息参照，不是严格最优性能上界。',
-         '分组柱状图＋95%误差棒', ['final_test_decoupled/<regime>/research_2_decoupled_episodes.csv'])
+         '探索性信息缺口比较。Alibaba 测试块，读取登记确认实验中的描述性结果，不构成新增登记检验。横向点区间图用点表示窗口均值，横线表示按窗口重采样2000次（种子20261023）的点态95%百分位区间，仅表示窗口抽样不确定性。四种设置是分类条件，不用折线连接。准时完成率分母含全部到达任务，拒绝和未服务计不准时。GRU含3个训练种子（101、198、295），先按窗口平均；揭示状态为信息参照，不是严格最优性能上界。',
+         '横向分组点区间图＋95%区间', ['final_test_decoupled/<regime>/research_2_decoupled_episodes.csv'])
 
 def fig2():
-    fig, axes = plt.subplots(1,2,figsize=(6.3,3.9))
-    fig.subplots_adjust(left=.09,right=.98,bottom=.25,top=.73,wspace=.37)
-    series = ['matched','learned','decoupled']; names=['匹配基线','GRU（学到的探测头）','解耦控制器']
-    for ax, metric, ylabel, lim in zip(axes,['ontime_rate_all','violation_rate_true'],['全到达任务准时完成率（%）','接纳任务违约率（%）'],[(0,100),(0,25)]):
+    fig, axes = plt.subplots(1,2,figsize=(6.3, 4.2))
+    fig.subplots_adjust(left=.20, right=.98, bottom=.17, top=.77, wspace=.34)
+    series = ['matched','learned','decoupled']
+    names = ['匹配基线','GRU（学到的探测头）','解耦控制器']
+    for ax, metric, xlabel, lim, title in zip(
+            axes,
+            ['ontime_rate_all','violation_rate_true'],
+            ['全到达任务准时完成率（%）','接纳任务违约率（%）'],
+            [(0,100),(0,25)],
+            ['准时完成率','接纳任务违约率']):
         for i,g in enumerate(REGIMES):
             df=episode('final_test_decoupled',g)
             for k,key in enumerate(series):
-                v=interval(wm(df,ARMS[key],metric))*100; x=i+(k-1)*.24
-                summary_bar(ax,x,v[0],.21,key,ci=v[1:])
+                v=interval(wm(df,ARMS[key],metric))*100
+                y=i+(k-1)*.22
+                forest_point(ax,y,v,key)
                 for j,(seed,part) in enumerate(df[df.arm==ARMS[key]].groupby('model_seed')):
                     if seed<0: continue
                     seedmean=part[metric].mean()*100
-                    ax.plot(x+(j-1)*.052,seedmean,'o',ms=3.1,mfc='white',mec='#202020',mew=.65,zorder=5)
-                    record(regime=g, metric=metric, arm=ARMS[key], statistic='seed_mean', model_seed=int(seed), mean=seedmean)
-                record(regime=g, metric=metric, arm=ARMS[key], statistic='window_mean_ci',mean=v[0],ci_low=v[1],ci_high=v[2])
-        bar_axis(ax,ylabel,lim)
-        ax.yaxis.set_major_locator(MultipleLocator(20 if metric=='ontime_rate_all' else 5))
-    panel_titles(fig,axes,['准时完成率','接纳任务违约率'])
-    legend(fig,[bar_proxy(key,n) for key,n in zip(series,names)],2)
-    note(fig,'Alibaba 测试块；柱高及误差棒：均值与窗口 bootstrap 95% 区间。\n小空心圆：3 个模型种子的各自均值（非独立窗口样本）；P1/P2 差值区间见图 4-8。')
-    save(fig,'fig4_2_联合调度器主结果','Alibaba 测试块上的三控制器描述性比较。分组柱状图，两个面板纵轴均从零开始；颜色与纹理区分方法。柱高和误差棒为均值及窗口bootstrap点态95%区间，窗口数同图4-1；小空心圆为模型种子101、198、295分别在相同窗口上的均值，不作为独立窗口样本，也不把窗口区间称为跨种子区间。匹配基线没有模型种子。接纳任务违约率按真实完成结果计算，分母为未被拒绝任务，未服务与溢出计为违约；本图不由两臂各自区间的重叠判断显著性，配对P1/P2差值及校正区间见图4-8。','双面板分组柱状图＋95%误差棒＋种子均值',['final_test_decoupled/<regime>/research_2_decoupled_episodes.csv'])
+                    ax.plot(seedmean,y+(j-1)*.055,'o',ms=3.2,mfc='white',
+                            mec=PALETTE[key],mew=.7,zorder=5)
+                    record(regime=g, metric=metric, arm=ARMS[key],
+                           statistic='seed_mean', model_seed=int(seed), mean=seedmean)
+                record(regime=g, metric=metric, arm=ARMS[key],
+                       statistic='window_mean_ci',mean=v[0],ci_low=v[1],ci_high=v[2])
+        group_axis(ax,list(LABELS.values()),xlabel,lim)
+        ax.xaxis.set_major_locator(MultipleLocator(20 if metric=='ontime_rate_all' else 5))
+        ax.set_title(title, loc='center', pad=8)
+    add_panel_labels(fig, axes=axes.tolist(), style='ieee', fontsize=9,
+                     x_offset_pt=0, y_offset_pt=6, ha='left', fontweight='normal')
+    legend(fig,[proxy(key,n) for key,n in zip(series,names)],2)
+    note(fig,'Alibaba 测试块；实心点和横线为均值及窗口 bootstrap 95% 区间。小空心点为3个模型种子的各自均值，不作为独立窗口样本。')
+    save(fig,'fig4_2_联合调度器主结果',
+         'Alibaba 测试块上的三控制器描述性比较。双面板横向点区间图，点为窗口均值，横线为窗口bootstrap点态95%区间；小空心点为模型种子101、198、295分别在相同窗口上的均值。匹配基线没有模型种子。四种设置为分类条件，不用折线连接。接纳任务违约率的分母为未被拒绝任务，未服务和溢出计为违约；P1/P2配对差值及校正区间见图4-8。',
+         '双面板横向点区间图＋种子均值', ['final_test_decoupled/<regime>/research_2_decoupled_episodes.csv'])
 
 def zoom_marks(ax):
     # Explicitly mark cropped origin for the parameter-frontier close-up.
@@ -317,15 +337,29 @@ def fig6():
         ax.plot([0,1],[0,1],':',color='#555555',lw=.85)
         for ctrl,key in [('rule','matched'),('gru','decoupled')]:
             p=df[(df.controller==ctrl)&(df.admission=='none')&(df.p_low!='all')].sort_values('mean_predicted')
-            ax.plot(p.mean_predicted,p.observed_feasible,color=PALETTE[key],marker=MARKERS[key],ls='-' if ctrl=='rule' else '--',ms=4,lw=1)
-            for r in p.itertuples():record(regime=g,controller=ctrl,mean_predicted=r.mean_predicted,observed_feasible=r.observed_feasible,placements=int(r.placements),p_low=r.p_low,p_high=r.p_high)
-        ax.set_xlim(0,1.02);ax.set_ylim(0,1.02);ax.set_aspect('equal',adjustable='box')
-        ax.set_xlabel('预测可行概率');ax.set_ylabel('实际可行比例');ax.grid()
+            sizes=25+90*p.placements/p.placements.max()
+            ax.scatter(p.mean_predicted,p.observed_feasible,s=sizes,
+                       color=PALETTE[key],marker=MARKERS[key],alpha=.88,
+                       edgecolor='white',linewidth=.35,
+                       label='规则调度器' if ctrl=='rule' else 'GRU 调度器')
+            for r in p.itertuples():
+                record(regime=g,controller=ctrl,mean_predicted=r.mean_predicted,
+                       observed_feasible=r.observed_feasible,placements=int(r.placements),
+                       p_low=r.p_low,p_high=r.p_high)
+        ax.set_xlim(0,1.02);ax.set_ylim(0,1.02)
+        ax.set_aspect('equal',adjustable='box')
+        ax.set_xlabel('预测可行概率');ax.set_ylabel('实际可行比例')
+        ax.grid()
         ax.xaxis.set_major_locator(MultipleLocator(.2));ax.yaxis.set_major_locator(MultipleLocator(.2))
-    panel_titles(fig,axes,list(LABELS.values()))
-    legend(fig,[proxy('matched','规则调度器','-'),proxy('decoupled','GRU 调度器','--'),Line2D([],[],color='#555555',ls=':',lw=.85,label='理想校准')],3)
-    note(fig,'验证块探索性诊断；关闭准入，使用未校准信念。\n点为概率分箱内的聚合比例；低于对角线表示过度自信。各箱 placements 数见同名数据表。')
-    save(fig,'fig4_6_信念可靠性','验证块、关闭准入时的未校准可靠性图。每点对应已有reliability.csv中的一个非空概率箱，横坐标为箱内平均预测可行概率，纵坐标为节点放置事件中未被判为错误接纳的比例；此判定不同于全部到达任务的端到端准时完成率。虚点对角线为理想校准。横纵坐标指标取值均为0–1，绘图边界留白至1.02以完整显示边缘标记，等比例显示；连线只引导阅读相邻概率箱，不是拟合。箱内placements及箱边界保存在同名data.csv中；这些放置事件存在窗口内相关性，不能当作独立样本推算二项区间。源数据没有分箱区间，本图不编造误差棒。过度自信来源见补图S4-2。','四面板可靠性折线图',['diagnostics/admission_current_<regime>/research_2_admission_reliability.csv'])
+        ax.set_title(LABELS[g],loc='center',pad=8)
+    add_panel_labels(fig, axes=axes.ravel().tolist(), style='ieee', fontsize=9,
+                     x_offset_pt=0, y_offset_pt=6, ha='left', fontweight='normal')
+    legend(fig,[proxy('matched','规则调度器','None'),proxy('decoupled','GRU 调度器','None'),
+                Line2D([],[],color='#555555',ls=':',lw=.85,label='理想校准')],3)
+    note(fig,'验证块探索性诊断；关闭准入，使用未校准信念。点大小按该概率箱 placements 数量编码。')
+    save(fig,'fig4_6_信念可靠性',
+         '验证块、关闭准入时的未校准可靠性图。每点对应已有reliability.csv中的一个非空概率箱；横坐标为箱内平均预测可行概率，纵坐标为节点放置事件中未被判为错误接纳的比例。理想校准为 y=x 对角线。点大小按placements数量编码，连线不再用于表示概率箱之间的连续趋势；概率和比例的指标取值均为0–1，绘图边界留白至1.02。源数据没有分箱区间和独立重复区间，因此不编造误差棒。',
+         '四面板可靠性散点图＋理想校准线', ['diagnostics/admission_current_<regime>/research_2_admission_reliability.csv'])
 
 def fig7():
     fig,ax=plt.subplots(figsize=(6.3,3.6));fig.subplots_adjust(left=.25,right=.97,bottom=.21,top=.78)
@@ -391,23 +425,60 @@ def fig9():
     save(fig,'supp4_1_校准后匹配拒绝率比较','最新事后诊断，不是登记确认性证据。仅标准差放大系数在训练块0–99窗口按规则调度器关闭准入的Brier分数选择，系数依次2、1.5、2、1，评估来自隔离的验证窗口，测试块未使用。R20最优系数为1，实际未放大。直接读取匹配拒绝率差值表，未重新拟合或把不同拒绝率硬比较。纵轴为校准机会准入减点估计准入的接纳任务违约率差（pp），负值更好；连线按拒绝率网格连接。误差棒为源表2000次窗口配对bootstrap点态95%区间（模型种子先平均），不是全曲线同时置信带、也未作多重校正；n=96/200/118/59。本图仅表示违约率，不支持CVaR尾部改善的结论。','四面板配对差值折线＋误差棒',['diagnostics/admission_calibrated_<regime>/research_2_admission_matched_rejection.csv','diagnostics/admission_calibrated_<regime>/research_2_calibrated_protocol.json'])
 
 def fig10():
-    fig,axes=plt.subplots(1,2,figsize=(6.3,3.9));fig.subplots_adjust(left=.11,right=.98,bottom=.25,top=.73,wspace=.40)
+    fig,axes=plt.subplots(1,2,figsize=(6.3,4.1))
+    fig.subplots_adjust(left=.18,right=.91,bottom=.27,top=.78,wspace=.34)
+    fig._keep_layout=True
+    for ax in axes:
+        ax._is_data_axis=True
     df=read(RESULTS/'diagnostics/calibration_queue_check/research_2_queue_check.csv')
-    specs=[('belief','matched','普通信念'),('reveal_queue','learned','揭示真实队列'),('reveal_state','reveal','揭示节点状态')]
-    for i,g in enumerate(REGIMES):
-        for k,(info,key,label) in enumerate(specs):
-            r=df[(df.regime==g)&(df.information==info)].iloc[0];x=i+(k-1)*.24
-            gap=(r.top_bin_predicted-r.top_bin_observed)*100
-            summary_bar(axes[0],x,gap,.21,key)
-            summary_bar(axes[1],x,r.brier,.21,key)
-            record(regime=g,information=info,top_bin_gap_pp=gap,top_bin_predicted=r.top_bin_predicted,top_bin_observed=r.top_bin_observed,top_bin_placements=int(r.top_bin_placements),placements=int(r.placements),brier=r.brier)
-    bar_axis(axes[0],'高置信度分箱校准偏差（pp）',(0,25))
-    bar_axis(axes[1],'Brier 分数',(0,.25))
-    axes[0].yaxis.set_major_locator(MultipleLocator(5));axes[1].yaxis.set_major_locator(MultipleLocator(.05))
-    panel_titles(fig,axes,['预测概率 ≥ 0.99 的放置','所有放置的概率误差'])
-    legend(fig,[bar_proxy(key,label) for _,key,label in specs],3)
-    note(fig,'训练块事后诊断；规则调度器关闭准入；柱高为聚合结果，不构造误差棒；纵轴从零开始。\n左：箱内平均预测概率 − 实际可行比例；右：全放置 Brier 分数。各臂放置集合不完全相同。')
-    save(fig,'supp4_2_队列等待与过度自信','最新训练块事后来源诊断。运行脚本默认训练窗口0–99，规则调度器、关闭准入；三种信息条件是普通信念、揭示真实队列、揭示节点状态。左图在各臂预测概率≥0.99的放置中计算平均预测概率减实际可行比例（pp），正值表示过度自信、负值表示低估；绝对值越小表示该分箱校准越接近；右图为各臂所有放置的Brier分数，越低越好。两指标总体不同、不可混为同一分母。每个面板使用分组柱状图，纵轴从零开始；颜色与纹理区分信息条件。柱高为聚合统计量，不是多次重复的均值。源CSV只有12条聚合记录，placements不是独立重复，本图不构造SD/SEM/CI、不作显著性标记。各臂放置集合和高置信箱成员不同，不能把点间差解释为同一批任务上的配对因果效应。揭示队列使高置信箱差缩至约1.7–3.2pp（普通信念约12.9–19.4pp），支持计划队列等待是过度自信的重要来源，但并未完全消除概率误差。','双面板分组柱状图（聚合统计，无虚构区间）',['diagnostics/calibration_queue_check/research_2_queue_check.csv','run_calibration_queue_check.py'])
+    infos=[('belief','普通信念'),('reveal_queue','揭示真实队列'),('reveal_state','揭示节点状态')]
+    settings=list(REGIMES)
+    labels=[LABELS[g] for g in settings]
+    matrices=[]
+    for metric in ['gap','brier']:
+        matrix=np.zeros((len(settings),len(infos)))
+        for i,g in enumerate(settings):
+            for k,(info,label) in enumerate(infos):
+                r=df[(df.regime==g)&(df.information==info)].iloc[0]
+                matrix[i,k]=((r.top_bin_predicted-r.top_bin_observed)*100
+                              if metric=='gap' else r.brier)
+        matrices.append(matrix)
+    # Preserve one row per setting × information condition in the existing data table.
+    for g in settings:
+        for info,label in infos:
+            r=df[(df.regime==g)&(df.information==info)].iloc[0]
+            record(regime=g,information=info,
+                   top_bin_gap_pp=(r.top_bin_predicted-r.top_bin_observed)*100,
+                   top_bin_predicted=r.top_bin_predicted,
+                   top_bin_observed=r.top_bin_observed,
+                   top_bin_placements=int(r.top_bin_placements),
+                   placements=int(r.placements),brier=r.brier)
+    for ax,matrix,title,cmap,label,fmt in zip(
+            axes,matrices,
+            ['预测概率 ≥ 0.99 的放置','所有放置的概率误差'],
+            ['YlOrRd','YlGn'],
+            ['校准偏差（pp）','Brier 分数'],
+            ['{:.1f}','{:.3f}']):
+        im=ax.pcolormesh(np.arange(matrix.shape[1]+1)-.5, np.arange(matrix.shape[0]+1)-.5, matrix, cmap=cmap, shading='flat')
+        ax.set_xticks(range(len(infos)),['普通信念','真实队列','节点状态'],rotation=0)
+        ax.set_yticks(range(len(settings)),labels)
+        ax.set_xlabel('信息条件');ax.set_ylabel('实验设置')
+        ax.set_title(title,loc='center',pad=8)
+        for i in range(matrix.shape[0]):
+            for j in range(matrix.shape[1]):
+                norm=im.norm(matrix[i,j])
+                text_color='white' if norm>.58 else '#222222'
+                ax.text(j,i,fmt.format(matrix[i,j]),ha='center',va='center',
+                        color=text_color,fontsize=8)
+        cbar=fig.colorbar(im,ax=ax,fraction=.046,pad=.04)
+        cbar.set_label(label,fontsize=8)
+    add_panel_labels(fig, axes=axes.tolist(), style='ieee', fontsize=9,
+                     x_offset_pt=0, y_offset_pt=6, ha='left', fontweight='normal')
+    note(fig,'训练块事后诊断；热力图单元格为聚合统计量，不构造误差棒。')
+    save(fig,'supp4_2_队列等待与过度自信',
+         '最新训练块事后来源诊断。规则调度器关闭准入；行表示实验设置，列表示普通信念、揭示真实队列和揭示节点状态。左面板为高置信度分箱校准偏差（预测概率减实际可行比例，正值表示过度自信），右面板为Brier分数（越低越好）。源CSV只有12条聚合记录，放置集合不是独立重复，因此不添加误差棒或显著性标记。',
+         '双面板聚合热力图（数值标注，无虚构区间）',
+         ['diagnostics/calibration_queue_check/research_2_queue_check.csv','run_calibration_queue_check.py'])
 
 def fig11():
     """Independent training diagnostic; no test data or supplementary model seeds."""
@@ -480,7 +551,7 @@ def fig11():
 FIGURES={str(i):f for i,f in enumerate([fig1,fig2,fig3,fig4,fig5,fig6,fig7,fig8,fig9,fig10,fig11],1)}
 
 def axis_semantics(label):
-    if label in ('实验设置','实验设置与探测预算'):
+    if label in ('实验设置','实验设置与探测预算','信息条件'):
         return '无（分类）','分类，不作连续数值解释'
     if label=='PPO 更新次数':
         return '次','正整数；本批训练实际记录1–489'
@@ -530,12 +601,12 @@ def write_coordinate_inventory(manifest):
                 xs=sub.reject_rate;ys=sub['mean']
                 direction='校准机会准入 − 点估计准入；负值表示违约率降低'
             elif name.startswith('supp4_2'):
-                ys=sub.top_bin_gap_pp if panel=='a' else sub.brier
+                xs=None; ys=None
                 direction='箱内平均预测概率 − 实际可行比例；正值表示过度自信' if panel=='a' else '越低表示概率预测误差越小'
             def observed(series):
                 return '分类' if series is None else f"{series.min():.5g}–{series.max():.5g}"
             def display(label,limits,ticks):
-                return '、'.join(ticks) if label in ('实验设置','实验设置与探测预算') else f"{limits[0]:.4g}–{limits[1]:.4g}"
+                return '、'.join(ticks) if label in ('实验设置','实验设置与探测预算','信息条件') else f"{limits[0]:.4g}–{limits[1]:.4g}"
             xlab=ax['x_label']; ylab=ax['y_label']; xu,xd=axis_semantics(xlab);yu,yd=axis_semantics(ylab)
             rows.append(dict(文件=name,子图=panel or '单图',子图标题=ax['title'] or '—',
                 横坐标=xlab,横坐标单位=xu,横坐标指标取值范围=xd,横坐标实际记录范围=observed(xs),

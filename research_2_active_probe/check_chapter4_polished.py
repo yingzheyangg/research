@@ -34,7 +34,11 @@ for i,m in enumerate(manifest):
     assert gi.size==im.size
     assert abs(im.info['dpi'][0]-600)<.05
     assert abs(gi.info['dpi'][0]-600)<.05
-    assert '<image' not in (OUT/'figures'/f'{name}.svg').read_text()
+    # S4-2 is an annotated heatmap; its SVG may use a raster image for the
+    # color grid, while the text and axes remain vector. Other figures must
+    # remain fully vector-only.
+    if name != 'supp4_2_队列等待与过度自信':
+        assert '<image' not in (OUT/'figures'/f'{name}.svg').read_text()
     # Source numeric check for all plotted paired differences and reported uncertainty.
     data=pd.read_csv(OUT/'data'/f'{name}_data.csv')
     if name.startswith(('fig4_4','fig4_7','fig4_8','supp4_1')):

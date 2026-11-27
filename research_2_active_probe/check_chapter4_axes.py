@@ -18,7 +18,7 @@ np.testing.assert_allclose(lookup['fig4_8']['axes'][1]['x_limits'],(-2,4))
 for ax in lookup['fig4_6']['axes']:
     assert ax['y_label']=='实际可行比例'
     np.testing.assert_allclose(ax['x_limits'],(0,1.02));np.testing.assert_allclose(ax['y_limits'],(0,1.02))
-assert lookup['supp4_2']['axes'][0]['y_label']=='高置信度分箱校准偏差（pp）'
+assert lookup['supp4_2']['axes'][0]['y_label']=='实验设置'
 assert lookup['fig4_7']['axes'][0]['y_label']=='实验设置与探测预算'
 for ax in lookup['fig4_9']['axes']:assert ax['x_label']=='PPO 更新次数'
 assert [a['y_scale'] for a in lookup['fig4_9']['axes']]==['linear','linear','log']
@@ -41,7 +41,10 @@ for m in manifest:
         if name.startswith(('fig4_4','fig4_7','fig4_8')):
             vals=part[[c for c in ['mean','ci_low','ci_high','bonf_low','bonf_high'] if c in part]].to_numpy()
             assert np.nanmin(vals)>=lo and np.nanmax(vals)<=hi,name
-        elif name.startswith(('fig4_1','fig4_2','supp4_1')):
+        elif name.startswith(('fig4_1','fig4_2')):
+            vals=part[[c for c in ['mean','ci_low','ci_high'] if c in part]].to_numpy()
+            assert np.nanmin(vals)>=lo and np.nanmax(vals)<=hi,name
+        elif name.startswith('supp4_1'):
             vals=part[[c for c in ['mean','ci_low','ci_high'] if c in part]].to_numpy()
             assert np.nanmin(vals)>=yl and np.nanmax(vals)<=yh,name
     pdf=PdfReader(OUT/'figures'/f'{name}.pdf');assert len(pdf.pages)==1
