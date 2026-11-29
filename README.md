@@ -30,6 +30,14 @@
 - [实验协议与证据边界](research_2_active_probe/EXPERIMENT_PROPOSITIONS.md)
 - [原始结果目录说明](research_2_active_probe/results/README.md)
 - [独立结果图索引（含训练损失）](research_2_active_probe/results/figures/chapter4_polished/独立结果图索引.md)
+- [新增六张算法趋势对比图与实验说明](research_2_active_probe/results/scheduler_trends_p90_20261124/RESULTS.md)
 - [项目结构与脚本导航](research_2_active_probe/docs/PROJECT_STRUCTURE.md)
 
 研究二 results/final_test_decoupled/ 等目录包含当前协议的测试块结果；results/publication* 和 results/archive/ 是旧环境历史产物，不能作为当前确认性证据。目录名称相似不表示内容重复。
+
+研究二新增算法趋势对比图使用 Match-Loss Greedy、Earliest Predicted Finish、P90 Finish Greedy、Feedforward PPO 和 GRU-PPO（Ours），以综合均值展示任务量和可用节点数变化下的完成用时、接纳任务违约率和任务拒绝率。
+
+| 扫描变量 | 平均完成用时 | 接纳任务违约率 | 任务拒绝率 |
+|---|---|---|---|
+| 任务量 | [PNG](research_2_active_probe/results/scheduler_trends_p90_20261124/scheduler_trends_tasks_zoom_means_a.png) · [PDF](research_2_active_probe/results/scheduler_trends_p90_20261124/scheduler_trends_tasks_zoom_means_a.pdf) | [PNG](research_2_active_probe/results/scheduler_trends_p90_20261124/scheduler_trends_tasks_zoom_means_b.png) · [PDF](research_2_active_probe/results/scheduler_trends_p90_20261124/scheduler_trends_tasks_zoom_means_b.pdf) | [PNG](research_2_active_probe/results/scheduler_trends_p90_20261124/scheduler_trends_tasks_zoom_means_c.png) · [PDF](research_2_active_probe/results/scheduler_trends_p90_20261124/scheduler_trends_tasks_zoom_means_c.pdf) |
+| 可用节点数 | [PNG](research_2_active_probe/results/scheduler_trends_p90_20261124/scheduler_trends_nodes_zoom_means_a.png) · [PDF](research_2_active_probe/results/scheduler_trends_p90_20261124/scheduler_trends_nodes_zoom_means_a.pdf) | [PNG](research_2_active_probe/results/scheduler_trends_p90_20261124/scheduler_trends_nodes_zoom_means_b.png) · [PDF](research_2_active_probe/results/scheduler_trends_p90_20261124/scheduler_trends_nodes_zoom_means_b.pdf) | [PNG](research_2_active_probe/results/scheduler_trends_p90_20261124/scheduler_trends_nodes_zoom_means_c.png) · [PDF](research_2_active_probe/results/scheduler_trends_p90_20261124/scheduler_trends_nodes_zoom_means_c.pdf) |

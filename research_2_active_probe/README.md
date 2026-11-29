@@ -13,12 +13,24 @@
 | 目录与脚本导航 | [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) |
 | 实验结果分类 | [results/README.md](results/README.md) |
 | 当前11张独立结果图（含训练损失） | [独立结果图索引](results/figures/chapter4_polished/独立结果图索引.md) |
+| 新增六张算法趋势对比图 | 见下方“算法趋势对比图” |
 | 坐标、单位、差值方向与显示范围 | [坐标汇总](results/figures/chapter4_polished/docs/实验结果图坐标汇总.md) |
 | 绘图环境、重画和复检 | [docs/FIGURE_WORKFLOW.md](docs/FIGURE_WORKFLOW.md) |
 
 当前测试证据包括 Alibaba 三种子登记确认、Azure 零样本迁移和 Azure R10 重训。5种子扩展、标准差校准和队列来源检查属于事后补充或诊断；必须分开交代。Azure 重训复用了零样本实验的测试行。
 
 results/publication*、results/archive/ 是旧环境历史产物。旧 P3/CVaR 约束不能作为当前已成立结论。整理前的完整入口说明保存在 [历史README](docs/history/README_legacy_20261103.md)，仅供追溯。
+
+## 算法趋势对比图
+
+这六张单图来自加密扫描实验，比较 Match-Loss Greedy、Earliest Predicted Finish、P90 Finish Greedy、Feedforward PPO 和 GRU-PPO（Ours）。图中只绘制各档位的综合均值，不显示误差棒。任务量扫描的横轴为每回合到达任务数，节点数扫描的横轴为可用远端节点数。
+
+| 扫描变量 | 平均完成用时 | 接纳任务违约率 | 任务拒绝率 |
+|---|---|---|---|
+| 任务量 | [PNG](results/scheduler_trends_p90_20261124/scheduler_trends_tasks_zoom_means_a.png) · [PDF](results/scheduler_trends_p90_20261124/scheduler_trends_tasks_zoom_means_a.pdf) | [PNG](results/scheduler_trends_p90_20261124/scheduler_trends_tasks_zoom_means_b.png) · [PDF](results/scheduler_trends_p90_20261124/scheduler_trends_tasks_zoom_means_b.pdf) | [PNG](results/scheduler_trends_p90_20261124/scheduler_trends_tasks_zoom_means_c.png) · [PDF](results/scheduler_trends_p90_20261124/scheduler_trends_tasks_zoom_means_c.pdf) |
+| 可用节点数 | [PNG](results/scheduler_trends_p90_20261124/scheduler_trends_nodes_zoom_means_a.png) · [PDF](results/scheduler_trends_p90_20261124/scheduler_trends_nodes_zoom_means_a.pdf) | [PNG](results/scheduler_trends_p90_20261124/scheduler_trends_nodes_zoom_means_b.png) · [PDF](results/scheduler_trends_p90_20261124/scheduler_trends_nodes_zoom_means_b.pdf) | [PNG](results/scheduler_trends_p90_20261124/scheduler_trends_nodes_zoom_means_c.png) · [PDF](results/scheduler_trends_p90_20261124/scheduler_trends_nodes_zoom_means_c.pdf) |
+
+实验协议、逐窗口数据和复现说明见 [P90 Finish Greedy 补充结果](results/scheduler_trends_p90_20261124/RESULTS.md)。
 
 ## 运行环境与已有结果
 
