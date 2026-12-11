@@ -1,0 +1,38 @@
+T1 belief-mean - prior-only @vis0.7: -0.0250 [-0.0557, +0.0058] (Bonferroni 97.5%) pass=False
+T2 robust - belief-mean @vis0.7: -0.0371 [-0.0600, -0.0118] (Bonferroni 97.5%) pass=True
+
+Reported (95% paired bootstrap), ratio_p95:
+vis=0.0: belief-mean-prior-only +0.000[+0.000,+0.000]  robust-belief-mean -0.084[-0.105,-0.066]  robust-prior-only -0.084[-0.105,-0.066]  zero-fill-prior-only +0.023[+0.009,+0.036]  prior-only-oracle +0.040[+0.012,+0.067]  belief-mean-oracle +0.040[+0.012,+0.067]  robust-oracle -0.045[-0.070,-0.018]
+vis=0.2: belief-mean-prior-only -0.015[-0.033,+0.002]  robust-belief-mean -0.075[-0.094,-0.056]  robust-prior-only -0.090[-0.116,-0.066]  zero-fill-prior-only +0.103[+0.069,+0.138]  prior-only-oracle +0.040[+0.012,+0.067]  belief-mean-oracle +0.025[+0.003,+0.046]  robust-oracle -0.050[-0.073,-0.028]
+vis=0.45: belief-mean-prior-only -0.016[-0.039,+0.006]  robust-belief-mean -0.062[-0.081,-0.043]  robust-prior-only -0.077[-0.105,-0.050]  zero-fill-prior-only +0.032[+0.002,+0.061]  prior-only-oracle +0.040[+0.012,+0.067]  belief-mean-oracle +0.024[+0.007,+0.041]  robust-oracle -0.038[-0.059,-0.016]
+vis=0.7: belief-mean-prior-only -0.025[-0.051,+0.001]  robust-belief-mean -0.037[-0.057,-0.016]  robust-prior-only -0.062[-0.092,-0.030]  zero-fill-prior-only -0.008[-0.036,+0.020]  prior-only-oracle +0.040[+0.012,+0.067]  belief-mean-oracle +0.015[-0.000,+0.029]  robust-oracle -0.022[-0.041,-0.004]
+vis=1.0: belief-mean-prior-only -0.032[-0.059,-0.005]  robust-belief-mean -0.040[-0.055,-0.025]  robust-prior-only -0.072[-0.101,-0.043]  zero-fill-prior-only -0.030[-0.056,-0.003]  prior-only-oracle +0.040[+0.012,+0.067]  belief-mean-oracle +0.007[-0.006,+0.020]  robust-oracle -0.033[-0.048,-0.017]
+
+Mean viol / inter_sat90 by method:
+                     viol  inter_sat90
+value method                          
+0.00  belief-mean  0.0277       0.4233
+      oracle       0.0256       0.4385
+      prior-only   0.0277       0.4233
+      robust       0.0204       0.4271
+      zero-fill    0.0288       0.4242
+0.20  belief-mean  0.0271       0.4274
+      oracle       0.0256       0.4385
+      prior-only   0.0277       0.4233
+      robust       0.0212       0.4335
+      zero-fill    0.0350       0.4293
+0.45  belief-mean  0.0263       0.4306
+      oracle       0.0256       0.4385
+      prior-only   0.0277       0.4233
+      robust       0.0223       0.4345
+      zero-fill    0.0302       0.4296
+0.70  belief-mean  0.0260       0.4326
+      oracle       0.0256       0.4385
+      prior-only   0.0277       0.4233
+      robust       0.0239       0.4377
+      zero-fill    0.0277       0.4349
+1.00  belief-mean  0.0260       0.4372
+      oracle       0.0256       0.4385
+      prior-only   0.0277       0.4233
+      robust       0.0237       0.4409
+      zero-fill    0.0259       0.4376
