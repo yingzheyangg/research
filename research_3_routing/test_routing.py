@@ -74,15 +74,28 @@ class RoutingTests(unittest.TestCase):
 
     def test_shared_bottleneck_splits_capacity(self):
         from .sim import flow_delay
-        masks = np.array([[True, True], [False, True]])
-        props = np.array([0.0, 0.0])
-        cap = np.array([10.0, 10.0])
-        cfg = replace(self.cfg, residual_floor=0.01)
         from .network import Flow
+        cfg = replace(self.cfg, residual_floor=0.01)
+        cap = np.array([10.0, 10.0])
+        props = np.array([0.0, 0.0])
         flow = Flow(0, 1, 10.0, 100.0, "test")
-        delay, transfer = flow_delay(cfg, cap, np.zeros(2), masks, props,
-                                     np.array([.5, .5]), flow.bits)
-        self.assertAlmostEqual(transfer, 0.5, places=8)
+
+        # Shared bottleneck edge 1 carries all 10 bits at 10 bit/s -> must take 1.0 s (not 0.5 s).
+        shared_masks = np.array([[True, True], [False, True]])
+        _, transfer_shared = flow_delay(cfg, cap, np.zeros(2), shared_masks, props,
+                                        np.array([0.5, 0.5]), flow.bits)
+        self.assertAlmostEqual(transfer_shared, 1.0, places=8)
+
+        # Edge-disjoint paths split 50/50 -> each carries 5 bits at 10 bit/s -> must take 0.5 s (not 0.25 s).
+        disjoint_masks = np.array([[True, False], [False, True]])
+        _, transfer_disjoint = flow_delay(cfg, cap, np.zeros(2), disjoint_masks, props,
+                                          np.array([0.5, 0.5]), flow.bits)
+        self.assertAlmostEqual(transfer_disjoint, 0.5, places=8)
+
+        # Unequal split 25/75 on disjoint edges -> slower branch carries 7.5 bits at 10 bit/s -> 0.75 s.
+        _, transfer_unequal = flow_delay(cfg, cap, np.zeros(2), disjoint_masks, props,
+                                         np.array([0.25, 0.75]), flow.bits)
+        self.assertAlmostEqual(transfer_unequal, 0.75, places=8)
 
     def test_belief_matches_truth_when_fully_observed_and_fresh(self):
         cfg = replace(self.cfg, visibility=1.0, report_delay=0, obs_noise=0.0)

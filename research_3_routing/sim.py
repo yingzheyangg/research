@@ -17,15 +17,17 @@ def path_arrays(topo, flow, k):
 def flow_delay(cfg, cap, D, masks, props, x, bits):
     """Delay of one flow under load D (bit/s) from others; a single link gives bits / residual capacity."""
     used = x > 0
-    res = np.maximum(cap - D, cfg.residual_floor * cap)
-    thr = np.where(masks[used], res, np.inf).min(axis=1)
-    # A shared edge carries the aggregate fraction of the flow assigned to
-    # every path using that edge.  Its residual capacity is therefore shared
-    # proportionally, preventing two paths with a common bottleneck from each
-    # receiving the full edge rate.
-    own_fraction = (x[:, None] * masks).sum(axis=0)
     edge_rate = np.maximum(cap - D, cfg.residual_floor * cap)
-    path_rate = np.where(masks[used], edge_rate / np.maximum(own_fraction, 1e-12), np.inf).min(axis=1)
+    # A shared edge carries the aggregate fraction of this flow across all paths
+    # using that edge. Its residual capacity is shared proportionally to each
+    # path's traffic share x[p] / own_fraction[e], conserving edge capacity.
+    own_fraction = (x[:, None] * masks).sum(axis=0)
+    path_edge_rate = np.where(
+        masks[used],
+        edge_rate[None, :] * (x[used, None] / np.maximum(own_fraction[None, :], 1e-12)),
+        np.inf,
+    )
+    path_rate = path_edge_rate.min(axis=1)
     transfer = x[used] * bits / path_rate
     u = np.minimum(D / cap, U_CAP)
     queue = (masks[used] * (cfg.queue_scale * u / (1.0 - u))).sum(axis=1)
